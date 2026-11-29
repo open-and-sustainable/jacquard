@@ -1,6 +1,9 @@
-// Package main provides C-compatible exports for Jacquard's interface validators.
+// Package main provides C-compatible exports for Jacquard checking and validation.
 //
 // # Exported functions
+//
+// [RunCheck] evaluates document extractions and [RunAuditSizes] computes population
+// audits. Both return canonical ok/report or ok/error JSON envelopes.
 //
 // [RunValidationInput] and [RunValidationOutput] validate document checker
 // requests and reports. [RunValidationFunnelInput] and [RunValidationFunnelOutput]
@@ -31,7 +34,7 @@
 //	#include "jacquard.h"
 //
 //	int main(void) {
-//	    char *result = RunValidationInput("{}");
+//	    char *result = RunCheck("{}");
 //	    puts(result);
 //	    FreeCString(result);
 //	    return 0;

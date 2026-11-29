@@ -1,0 +1,14 @@
+{
+  "id": "en",
+  "units": {"zero":0,"one":1,"two":2,"three":3,"four":4,"five":5,"six":6,"seven":7,"eight":8,"nine":9,"ten":10,"eleven":11,"twelve":12,"thirteen":13,"fourteen":14,"fifteen":15,"sixteen":16,"seventeen":17,"eighteen":18,"nineteen":19},
+  "tens": {"twenty":20,"thirty":30,"forty":40,"fifty":50,"sixty":60,"seventy":70,"eighty":80,"ninety":90},
+  "scales": {"thousand":1000,"million":1000000,"billion":1000000000},
+  "ordinals": ["first","second","third","fourth","fifth","sixth","seventh","eighth","ninth","tenth","eleventh","twelfth","thirteenth","fourteenth","fifteenth","sixteenth","seventeenth","eighteenth","nineteenth","twentieth","thirtieth","fortieth","fiftieth","sixtieth","seventieth","eightieth","ninetieth","hundredth","thousandth","millionth","billionth"],
+  "zero_phrases": ["no", "not any", "none of the"],
+  "indefinite_articles": ["a", "an"],
+  "singulars": {"people":"person","children":"child","men":"man","women":"woman"},
+  "amount_scales": {"thousand":1000,"k":1000,"million":1000000,"m":1000000,"mln":1000000,"billion":1000000000,"b":1000000000,"bn":1000000000},
+  "usd_markers": ["$", "USD", "dollar", "dollars"],
+  "other_currencies": ["EUR","GBP","CAD","AUD","NZD","CHF","JPY","CNY","RMB","INR","SEK","NOK","DKK","ZAR","BRL","MXN","KRW","RUB","euro","euros","pound","pounds","yen","rupee","rupees","€","£","¥","₹","₩","₽"],
+  "typography": {"‘":"'","’":"'","‚":"'","‛":"'","“":"\"","”":"\"","„":"\"","‟":"\"","‐":"-","‑":"-","‒":"-","–":"-","—":"-","−":"-","\u00a0":" ","\u2000":" ","\u2001":" ","\u2002":" ","\u2003":" ","\u2004":" ","\u2005":" ","\u2006":" ","\u2007":" ","\u2008":" ","\u2009":" ","\u200a":" ","\u202f":" ","\u205f":" ","\u3000":" "}
+}

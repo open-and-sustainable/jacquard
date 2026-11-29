@@ -10,7 +10,32 @@ import (
 	"unsafe"
 
 	"github.com/open-and-sustainable/jacquard"
+	"github.com/open-and-sustainable/jacquard/internal/transport"
 )
+
+func operate(input *C.char, run func([]byte) ([]byte, error)) *C.char {
+	if input == nil {
+		return C.CString(`{"error":{"code":"invalid_request","message":"input must not be NULL"},"ok":false}`)
+	}
+	data, _ := transport.Operation([]byte(C.GoString(input)), run)
+	return C.CString(string(data))
+}
+
+// RunCheck checks one NUL-terminated UTF-8 JSON document request.
+// It returns an owned JSON envelope containing ok and report, or ok and error.
+// Negative evidence findings appear in the report. Free the result exactly once
+// with FreeCString. NULL input returns invalid_request. The input remains caller-owned.
+//
+//export RunCheck
+func RunCheck(input *C.char) *C.char { return operate(input, jacquard.CheckJSON) }
+
+// RunAuditSizes computes a size audit from one NUL-terminated UTF-8 JSON request.
+// It returns an owned JSON envelope containing ok and report, or ok and error.
+// Free the result exactly once with FreeCString. NULL input returns invalid_request.
+// The input buffer remains owned by the caller.
+//
+//export RunAuditSizes
+func RunAuditSizes(input *C.char) *C.char { return operate(input, jacquard.AuditSizesJSON) }
 
 func validate(input *C.char, kind string) (result *C.char) {
 	defer func() {
@@ -81,7 +106,7 @@ func RunValidationFunnelOutput(input *C.char) *C.char {
 	return validate(input, "funnel_output")
 }
 
-// FreeCString releases memory returned by a RunValidation function. NULL is safe.
+// FreeCString releases memory returned by a Run function. NULL is safe.
 //
 // Call this exactly once for each non-NULL result while the library is loaded.
 // Do not pass an input buffer or a pointer allocated by another library.

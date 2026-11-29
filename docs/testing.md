@@ -18,10 +18,18 @@ calls, credentials, or an external document collection.
 - CLI: validation exit codes, schema display, help, invalid invocation, and I/O errors.
 - Go integration: synthetic request/report fixture shapes and typed JSON round trips.
 - C interface: all validators, malformed input, NULL arguments, repeated allocation/free.
+- Document checker: computed support statuses, schema short-circuiting, claim mappings,
+  shared evidence, record rules, quote spans and diagnoses, count/amount readings,
+  stable reports, and content hashes.
+- Size audit: computed deciles and retention cells, ties, empty reference sets,
+  arbitrary-precision sizes, duplicate measurements, and invalid populations.
+- Interface parity: typed Go and JSON APIs produce equal reports; C and CLI produce
+  identical canonical envelopes. JSON Lines tests retain later records after errors.
 
-The report fixtures are hand-authored examples. Interface tests verify their
-schemas and typed JSON round trips. Checking a report's structure and checking
-its evidence are separate assertions.
+The report fixtures state expected results independently of the engines. Tests
+verify both the JSON interfaces and computed findings against source text and
+population measurements. The software-version field follows the test build;
+contract and language-table hashes identify the actual rule data.
 
 ## Checker contract scenarios
 

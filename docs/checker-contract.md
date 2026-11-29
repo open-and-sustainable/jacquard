@@ -10,13 +10,22 @@ report semantics.
 
 ## Operations and boundaries
 
-The root `jacquard` package exports the request/report types and JSON validators:
+The root `jacquard` package provides two checking operations:
+
+- `Check(Input)` returns a document-checking `Output`.
+- `AuditSizes(FunnelInput)` returns a population-size `FunnelOutput`.
+- `CheckJSON` and `AuditSizesJSON` accept JSON requests and return canonical report
+  JSON. Invalid requests return an `OperationError` with `code` and `message`.
+
+The request/report types are:
 
 - `Input` and `Output` represent a document, its extraction, and checking findings.
 - `FunnelInput` and `FunnelOutput` represent a population and its size audit.
 
 The [Go validation APIs](schemas-validation.md), [CLI](command-line.md), and
-[C exports](cshared-library.md) validate these structures using the same schemas.
+[C exports](cshared-library.md) also validate these structures using the same schemas.
+The CLI `check` and `audit-sizes` commands and C `RunCheck` and `RunAuditSizes`
+functions return `ok`/`report` or `ok`/`error` envelopes.
 
 The library is deterministic. It performs no model calls or network requests,
 does not modify source text, and checks documentary support rather than truth in
@@ -51,7 +60,8 @@ element of an array, in array order; it does not select object keys. For example
 `*` is reserved in selectors; a property literally named `*` cannot be selected.
 
 Each selected claim is an object or null. Missing/null claims produce `not_checked`
-when their parent record exists. An absent/null intermediate array produces no
+when their parent record exists, including claims beneath missing/null object
+parts. An absent/null intermediate array selected by `*` produces no
 matches; require that array in the extraction schema when it must exist.
 Conflicting selectors that resolve to the same claim path are invalid contracts.
 
@@ -178,11 +188,16 @@ source, otherwise `as_written_not_in_text`.
 Count reading reports sorted, unique arbitrary-precision nonnegative integers.
 The English rules recognize digit literals with valid thousands grouping and number words
 from zero through billions, including hundreds, hyphens, and conjunctions inside a
-number. Decimals and ordinal tokens do not become integer counts. Count reading
+number. Phrases such as `a hundred and five` also supply literal counts. Decimals,
+fractions, and ordinal tokens do not become integer counts. Count reading
 uses integer arithmetic throughout, without floating-point conversion.
 
 `count_support` defaults to `literal`. `literal_or_implied` additionally enables the
 table's zero phrases and indefinite-person rules, scoped by the rule's `field_words`.
+The English zero phrases are `no`, `not any`, and `none of the` immediately before
+a declared field word. The articles `a` and `an` immediately before its singular
+form imply one. A trailing `s` supplies the regular singular; the table also maps
+`people`, `children`, `men`, and `women` to their singular forms.
 Both literal and implied readings are reported separately. Implied readings must
 not be silently enabled. Count checks establish presence, not a causal relationship
 between a number and a named outcome. A quote containing several numbers can support
@@ -194,7 +209,9 @@ with half-cent ties rounded away from zero. The English rules recognize `$`, `US
 `dollar(s)` and the scales thousand/k, million/m/mln, billion/b/bn. Conflicting or
 non-USD currency markers give `unsupported_currency`; ranges, multiple numeric
 amounts, or unreadable amounts give `unparsed`. Parsing does not invent a conversion
-or change evidence support for the supplied as-written text. Report its parse state.
+or change evidence support for the supplied as-written text. The optional reading
+uses `amount_as_written` together with `currency_as_written`; numbers elsewhere
+in the quote do not enter that reading. Report its parse state.
 
 ## 4. Evidence reporting
 
@@ -261,7 +278,7 @@ a pass/fail threshold.
 
 ## Errors, versioning, and batch format
 
-Malformed requests, invalid contracts, unsupported table versions, and invalid audit
+Malformed requests, invalid contracts, unsupported language tables, and invalid audit
 populations are operation errors. An extraction that violates its schema or has
 unsupported evidence is a successful operation returning a negative report. Do not
 mix these two error channels. JSON interface validation alone does not verify semantic

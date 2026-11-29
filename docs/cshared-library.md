@@ -5,8 +5,8 @@ layout: default
 
 # C-shared library
 
-The C exports validate JSON request and report structures using the root
-`jacquard` Go package, as does the CLI.
+The C exports run document checks, compute size audits, and validate JSON
+interfaces using the same operations as native Go callers and the CLI.
 
 ## Build
 
@@ -23,11 +23,20 @@ build native libraries and headers when a release is published.
 
 ## Exported functions
 
+- `RunCheck(input)`
+- `RunAuditSizes(input)`
 - `RunValidationInput(input)`
 - `RunValidationOutput(input)`
 - `RunValidationFunnelInput(input)`
 - `RunValidationFunnelOutput(input)`
 - `FreeCString(result)`
+
+`RunCheck` and `RunAuditSizes` accept one NUL-terminated UTF-8 JSON request and
+return an owned JSON envelope: `{"ok":true,"report":...}` on operation success,
+or `{"ok":false,"error":{"code":...,"message":...}}` on failure. Negative
+evidence findings appear in the report. NULL inputs return `invalid_request`.
+Reports use canonical JSON with precise numeric values. Document reports include
+the contract and language-table content hashes.
 
 Each validation function accepts one NUL-terminated UTF-8 JSON string and returns an
 owned NUL-terminated JSON string. Results contain `valid` and
@@ -45,7 +54,7 @@ strings have been freed.
 #include "jacquard.h"
 
 int main(void) {
-    char *result = RunValidationInput("{}");
+    char *result = RunCheck("{}");
     puts(result);
     FreeCString(result);
     return 0;
@@ -62,13 +71,13 @@ import ctypes
 from pathlib import Path
 
 lib = ctypes.CDLL(str(Path("dist/jacquard.so").resolve()))
-lib.RunValidationInput.argtypes = [ctypes.c_char_p]
-lib.RunValidationInput.restype = ctypes.c_void_p
+lib.RunCheck.argtypes = [ctypes.c_char_p]
+lib.RunCheck.restype = ctypes.c_void_p
 lib.FreeCString.argtypes = [ctypes.c_void_p]
 lib.FreeCString.restype = None
 
 data = Path("test/fixtures/check_input.json").read_bytes()
-ptr = lib.RunValidationInput(data)
+ptr = lib.RunCheck(data)
 try:
     print(ctypes.string_at(ptr).decode("utf-8"))
 finally:

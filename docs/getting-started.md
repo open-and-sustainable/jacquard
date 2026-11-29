@@ -17,15 +17,16 @@ go mod download
 go test ./...
 ```
 
-## Validate an interface
+## Check extracted claims
 
-All public Go types and functions are available from the root `jacquard` package.
+`CheckJSON` reads a document, extraction, and contract and returns a canonical
+evidence report. Invalid requests return an error; unsupported claims produce
+findings in the report.
 
 ```go
 package main
 
 import (
-    "fmt"
     "os"
 
     "github.com/open-and-sustainable/jacquard"
@@ -36,21 +37,36 @@ func main() {
     if err != nil {
         panic(err)
     }
-    if err := jacquard.ValidateInput(string(data)); err != nil {
+    report, err := jacquard.CheckJSON(data)
+    if err != nil {
         panic(err)
     }
-    fmt.Println("Valid request shape")
+    os.Stdout.Write(append(report, '\n'))
 }
 ```
 
 Run the equivalent CLI:
 
 ```sh
-go run ./cmd/jacquard validate -type input < test/fixtures/check_input.json
+go run ./cmd/jacquard check < test/fixtures/check_input.json
 ```
 
-The example validates the request's JSON structure. The
-[checker contract](checker-contract.md) defines claim and evidence-report rules.
+The example contains five claims. Its report has `format.valid=true` and
+`summary.supported=5`, with exact source spans, the literal count 3, and a USD
+amount reading of 150000000 cents.
+
+Use `Check(input)` to pass a typed `Input` and receive an `Output`.
+
+## Audit filtering by item size
+
+Use `AuditSizes(input)` for typed populations or `AuditSizesJSON(data)` for JSON:
+
+```sh
+go run ./cmd/jacquard audit-sizes < test/fixtures/funnel_input.json
+```
+
+The audit reports every stage/field/bucket cell, including zero counts, together
+with the reference population's nearest-rank decile cutoffs.
 
 ## Next steps
 

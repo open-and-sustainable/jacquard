@@ -1,5 +1,13 @@
-// Package jacquard provides contracts and JSON interface validation for
-// deterministic evidence checking in AI-assisted knowledge synthesis.
+// Package jacquard performs deterministic evidence checking for AI-assisted
+// knowledge synthesis.
+//
+// # Checking operations
+//
+// [Check] validates an extraction's schema and claim rules, locates exact quotes,
+// checks text and numeric support, and produces an evidence report. [AuditSizes]
+// computes retention counts by filtering stage, field, and size bucket.
+// [CheckJSON] and [AuditSizesJSON] accept JSON requests and return canonical reports.
+// Invalid requests return *[OperationError]; negative findings return a report.
 //
 // # Supported interfaces
 //
@@ -32,24 +40,52 @@
 //
 // # Example usage
 //
-//	issues, err := jacquard.ValidateJSON(
-//		[]byte(`{"participants":3}`),
-//		[]byte(`{"type":"object","properties":{"participants":{"type":"integer"}}}`),
-//	)
+//	request := []byte(`{
+//	  "document":{"document_id":"example","language":"en","text":"Three volunteers attended."},
+//	  "extraction":{"participants":{"value":3,"qualification":"exact","evidence":"Three volunteers attended."}},
+//	  "contract":{"id":"counts","language_table":"en","schema":true,
+//	    "claims":[{"path":"#/participants","kind":"count"}]}
+//	}`)
+//	report, err := jacquard.CheckJSON(request)
 //	if err != nil {
 //		log.Fatal(err)
 //	}
-//	fmt.Println(len(issues))
-//
-// All public Go types and functions are available from the root import path,
-// github.com/open-and-sustainable/jacquard. Synthetic examples exercise the public
-// API in the test package.
+//	fmt.Println(string(report))
 package jacquard
 
 import (
+	"github.com/open-and-sustainable/jacquard/internal/audit"
+	"github.com/open-and-sustainable/jacquard/internal/checker"
 	"github.com/open-and-sustainable/jacquard/internal/contract"
 	"github.com/open-and-sustainable/jacquard/internal/validation"
 )
+
+// OperationError reports an invalid request, invalid contract, unsupported language
+// table, or internal operation failure. Evidence failures are returned in reports.
+// Use errors.As to inspect Code and Message.
+type OperationError = contract.OperationError
+
+// Check evaluates an extraction against its schema, claim rules, and source text.
+// It returns quote locations, value support, format findings, and claim summaries.
+// Invalid requests/contracts return *OperationError; negative findings return a
+// report and a nil error. Input text and extraction bytes are not modified.
+func Check(input Input) (Output, error) { return checker.Check(input) }
+
+// CheckJSON accepts one UTF-8 JSON checker request and returns a canonical report.
+// Object keys are sorted recursively and numbers retain arbitrary precision.
+// Malformed requests and operation failures return *OperationError; unsupported
+// claims produce a report. Explicit contract fields are included in its hash.
+func CheckJSON(input []byte) ([]byte, error) { return checker.CheckJSON(input) }
+
+// AuditSizes computes retention counts by stage, field, and size bucket.
+// It returns all cells, including zeroes, and nearest-rank decile cutoffs.
+// Invalid populations return *OperationError. An item counts once per distinct
+// stage/field/bucket, even when several of its measurements share a bucket.
+func AuditSizes(input FunnelInput) (FunnelOutput, error) { return audit.Sizes(input) }
+
+// AuditSizesJSON accepts one UTF-8 JSON size-audit request and returns a canonical
+// report. Invalid JSON or population rules return *OperationError.
+func AuditSizesJSON(input []byte) ([]byte, error) { return audit.SizesJSON(input) }
 
 // Document contains exactly the UTF-8 text supplied to an extractor.
 type Document = contract.Document

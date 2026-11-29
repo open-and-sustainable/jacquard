@@ -46,9 +46,10 @@ jobs:
         run: |
           mkdir -p dist
           go mod download
-          go build -buildmode=c-shared -o dist/jacquard_${{ matrix.platform }}.${{ matrix.extension }} ./utils/sharedlib
+          go build -buildmode=c-shared -ldflags "-X github.com/open-and-sustainable/jacquard/internal/buildinfo.version=${JACQUARD_VERSION}" -o dist/jacquard_${{ matrix.platform }}.${{ matrix.extension }} ./utils/sharedlib
         env:
           CGO_ENABLED: "1"
+          JACQUARD_VERSION: ${{ github.event.release.tag_name }}
       - name: Test C exports before upload
         shell: bash
         run: python test/shared_library_test.py dist/jacquard_${{ matrix.platform }}.${{ matrix.extension }}

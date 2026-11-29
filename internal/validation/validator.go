@@ -2,16 +2,13 @@
 package validation
 
 import (
-	"bytes"
-	"encoding/json"
 	"errors"
 	"fmt"
-	"io"
 	"sort"
 	"strings"
-	"unicode/utf8"
 
 	"github.com/open-and-sustainable/jacquard/internal/contract"
+	"github.com/open-and-sustainable/jacquard/internal/jsonutil"
 
 	"github.com/santhosh-tekuri/jsonschema/v6"
 	"github.com/santhosh-tekuri/jsonschema/v6/kind"
@@ -124,11 +121,11 @@ func Validate(instance, kind string) error {
 // schema compilation. File/network loading is disabled. This function checks only
 // constraints expressed in the supplied schema, not claim-rule semantics.
 func ValidateJSON(instance, schema []byte) ([]contract.Issue, error) {
-	value, err := decode(instance)
+	value, err := jsonutil.Decode(instance)
 	if err != nil {
 		return []contract.Issue{{Code: "invalid_json", Path: "#", Message: "input must be one UTF-8 JSON value"}}, nil
 	}
-	schemaValue, err := decode(schema)
+	schemaValue, err := jsonutil.Decode(schema)
 	if err != nil {
 		return nil, fmt.Errorf("invalid schema JSON: %w", err)
 	}
@@ -204,23 +201,6 @@ func ValidateJSON(instance, schema []byte) ([]contract.Issue, error) {
 		return a.Message < b.Message
 	})
 	return issues, nil
-}
-
-func decode(data []byte) (any, error) {
-	if !utf8.Valid(data) {
-		return nil, errors.New("invalid UTF-8")
-	}
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.UseNumber()
-	var value any
-	if err := decoder.Decode(&value); err != nil {
-		return nil, err
-	}
-	var extra any
-	if err := decoder.Decode(&extra); err != io.EOF {
-		return nil, errors.New("expected one JSON value")
-	}
-	return value, nil
 }
 
 func pointer(tokens []string) string {

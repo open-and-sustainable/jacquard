@@ -10,9 +10,10 @@ Deterministic evidence checking for AI-assisted knowledge synthesis.
 ## About
 
 Jacquard is open science software for deterministic evidence checking in
-AI-assisted knowledge synthesis. It provides contracts for extracted
-claims, their source documents, and evidence reports, with JSON validation through
-a Go library, command-line tool, and C shared library.
+AI-assisted knowledge synthesis. It validates extraction schemas and claim rules,
+locates exact quotes, and checks text and numeric support. It produces reproducible
+per-claim evidence reports and retention tables by item size through a Go library,
+command-line tool, and C shared library.
 
 The [checker contract](docs/checker-contract.md) defines output structure, quote
 fidelity, text and numeric support, per-claim evidence reports, and size-based
@@ -28,23 +29,25 @@ go test ./...
 go build -o bin/jacquard ./cmd/jacquard
 ```
 
-Validate a request:
+Check extracted claims against their source document:
 
 ```sh
-go run ./cmd/jacquard validate -type input < test/fixtures/check_input.json
+go run ./cmd/jacquard check < test/fixtures/check_input.json
+go run ./cmd/jacquard audit-sizes < test/fixtures/funnel_input.json
 ```
 
 ## Go library
 
-Import the root package to access the public types, schema helpers, and validators:
+Import the library:
 
 ```go
 import "github.com/open-and-sustainable/jacquard"
 ```
 
-For example, call `jacquard.ValidateInput(inputJSON)` or
-`jacquard.ValidateJSON(instance, schema)`. See the
-[Go usage example](docs/getting-started.md) for a complete program.
+Use `jacquard.Check(input)` for evidence checking and `jacquard.AuditSizes(input)`
+for population audits. `CheckJSON` and `AuditSizesJSON` accept JSON requests and
+return canonical report JSON. See the [Go usage example](docs/getting-started.md)
+for a complete program. Schema helpers and interface validators are also available.
 
 ## Documentation
 

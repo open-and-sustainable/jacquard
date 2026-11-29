@@ -16,6 +16,15 @@ Releases use semantic versioning as in `MAJOR.MINOR.PATCH`.
 
 ### Added
 
+- Document-checking operations in Go, CLI, and C for all five claim kinds, with
+  custom claim mappings, shared quotes, schema and semantic findings, exact quote
+  occurrences and mismatch diagnoses, text/count/amount support, and evidence totals.
+- Population-size auditing with nearest-rank deciles, explicit missing/unparsed/zero
+  buckets, distinct-item counting, and complete stage/field/bucket reports.
+- Canonical JSON reports, SHA-256 contract and English-table identities, and
+  build-derived software versions.
+- JSON Lines processing that returns one result per record and continues after errors.
+- Synthetic computed-report tests and byte-identical CLI/C report checks.
 - Checker contract for contract validation, quote fidelity, value support,
   evidence reporting, and a separate filter-size audit.
 - Go module with JSON interfaces, arbitrary-precision interface validators,

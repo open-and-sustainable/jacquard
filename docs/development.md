@@ -13,9 +13,15 @@ The public Go API is exposed by the root `jacquard` package:
 | --- | --- |
 | `jacquard.go` | Public entry point: exported types and functions |
 | `internal/contract/` | Document, claim, report, and audit data types |
+| `internal/checker/` | Claim selection, semantic rules, quote matching, and value support |
+| `internal/checker/language/` | English number, phrase, currency, and typography rules |
+| `internal/audit/` | Size cutoffs, population rules, and retention counts |
+| `internal/jsonutil/` | Precise JSON decoding and canonical serialization |
+| `internal/transport/` | Operation envelopes shared by CLI and C callers |
+| `internal/buildinfo/` | Software version included in reports |
 | `internal/validation/` | Validation implementation, schema loading, and unit tests |
 | `internal/validation/schemas/` | Embedded JSON schema files |
-| `cmd/jacquard/` | JSON validation and schema-display CLI |
+| `cmd/jacquard/` | Checking, auditing, JSON Lines, validation, and schema-display CLI |
 | `utils/sharedlib/` | C exports and string ownership boundary |
 | `test/` | Public API examples, integration fixtures, and FFI smoke test |
 | `docs/` | User/integrator/contributor guide using the GreenDoc theme |
@@ -55,7 +61,7 @@ go vet ./...
 go test -race ./...
 go build -o bin/jacquard ./cmd/jacquard
 go build -buildmode=c-shared -o dist/jacquard.so ./utils/sharedlib
-python3 test/shared_library_test.py dist/jacquard.so
+python3 test/shared_library_test.py dist/jacquard.so bin/jacquard
 ```
 
 Create `bin/` and `dist/` first when building manually. Build outputs are ignored.

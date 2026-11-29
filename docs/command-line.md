@@ -5,11 +5,34 @@ layout: default
 
 # Command line
 
-Build the interface-validation command:
+Build the command:
 
 ```sh
 go build -o bin/jacquard ./cmd/jacquard
 ```
+
+Check a document extraction or audit a population:
+
+```sh
+bin/jacquard check < test/fixtures/check_input.json
+bin/jacquard audit-sizes < test/fixtures/funnel_input.json
+```
+
+Both commands write `{"ok":true,"report":...}` when they produce a report.
+Unsupported evidence remains in the report and exits 0. Invalid requests or
+contracts write `{"ok":false,"error":{"code":...,"message":...}}` and exit 1.
+Invocation and I/O errors exit 2.
+
+Use `-jsonl` for one request per line. Each line produces one envelope in input
+order. Blank or malformed lines produce errors while later lines continue:
+
+```sh
+bin/jacquard check -jsonl < requests.jsonl
+bin/jacquard audit-sizes -jsonl < populations.jsonl
+```
+
+The batch exit code is 1 if any operation failed, 0 if all operations produced
+reports, or 2 for an invocation or I/O failure.
 
 Validate one JSON value from stdin:
 
@@ -30,5 +53,5 @@ issues and exit 1. Unknown schema types, invocation errors, and I/O errors
 exit 2. Successful validation and schema display exit 0. Diagnostic usage output
 goes to stderr.
 
-The [checker contract](checker-contract.md) defines the document and audit data
-formats validated by these commands.
+The [checker contract](checker-contract.md) defines document-checking and audit
+rules, data formats, and report semantics.

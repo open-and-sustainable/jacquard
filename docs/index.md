@@ -8,9 +8,10 @@ layout: default
 Deterministic evidence checking for AI-assisted knowledge synthesis.
 
 Jacquard is open science software for deterministic evidence checking in
-AI-assisted knowledge synthesis. It provides contracts for extracted
-claims, source documents, and evidence reports, with JSON validation through Go,
-command-line, and C interfaces.
+AI-assisted knowledge synthesis. It validates extraction schemas and claim rules,
+locates exact quotes, checks text and numeric support, and produces per-claim
+evidence reports. Size audits count retention across filtering stages. Go,
+command-line, and C interfaces run the same checking operations.
 
 The [checker contract](checker-contract.md) defines five areas: contract validation,
 exact quote checking, value support, evidence reporting, and filter-size auditing.
