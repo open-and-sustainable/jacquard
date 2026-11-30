@@ -16,6 +16,12 @@ Releases use semantic versioning as in `MAJOR.MINOR.PATCH`.
 
 ### Added
 
+- Python `jacquard_py`, R `jacquard`, and Julia `Jacquard` packages with bundled
+  native-library delivery, parsed reports, exact JSON access, structural validators,
+  synthetic installation tests, and language-specific usage guides.
+- Common-version checks, native-download SHA-256 verification, platform Python
+  wheels, and R/Julia bundles attached to GitHub Releases.
+
 - Schema and semantic validation for text, category, count, amount, and note claims,
   with caller-defined field mappings, shared evidence, and record rules.
 - Exact quote matching with byte and Unicode code-point spans, overlapping

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jacquard_py"
+version = "0.1.0"
+description = "Deterministic evidence checking for AI-assisted knowledge synthesis."
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = []
+authors = [{name = "Riccardo Boero", email = "ribo@nilu.no"}]
+readme = {text = "Python bindings for Jacquard's evidence checker and size audit. Native libraries are included in platform wheels. Documentation: https://open-and-sustainable.github.io/jacquard/python.html", content-type = "text/plain"}
+
+[project.urls]
+Documentation = "https://open-and-sustainable.github.io/jacquard/python.html"
+Repository = "https://github.com/open-and-sustainable/jacquard"
+Issues = "https://github.com/open-and-sustainable/jacquard/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jacquard_py"]
+
+[tool.hatch.build.targets.wheel.hooks.custom]
+path = "hatch_build.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "pyproject.toml", "hatch_build.py", "LICENSE", "tests"]

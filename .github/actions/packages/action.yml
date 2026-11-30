@@ -1,0 +1,65 @@
+name: Build and test language packages
+description: Bundle one native library and exercise installed Python, R and Julia packages.
+inputs:
+  library:
+    description: Path to the native shared library
+    required: true
+  tag:
+    description: Release tag to verify against the common package version
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install Python build tools
+      shell: bash
+      run: |
+        python -m pip install 'build>=1.2,<2' 'hatchling>=1.27,<2'
+        if [ "$RUNNER_OS" = Linux ]; then python -m pip install 'auditwheel>=6,<7' 'patchelf>=0.17,<1'; fi
+    - name: Build packages and native checksum
+      shell: bash
+      env:
+        PACKAGE_LIBRARY: ${{ inputs.library }}
+        PACKAGE_TAG: ${{ inputs.tag }}
+      run: |
+        if [ -n "$PACKAGE_TAG" ]; then
+          python utils/packages.py build --library "$PACKAGE_LIBRARY" --tag "$PACKAGE_TAG"
+        else
+          python utils/packages.py build --library "$PACKAGE_LIBRARY"
+        fi
+    - name: Install and test the Python wheel
+      shell: bash
+      run: |
+        python -m pip install --no-deps dist/packages/release/*.whl
+        python python/tests/test_api.py
+    # setup-r's Linux binary repository targets x86_64; the same R bridge is
+    # also exercised on native ARM64 macOS.
+    - uses: r-lib/actions/setup-r@v2
+      if: runner.os != 'Linux' || runner.arch != 'ARM64'
+      with:
+        r-version: release
+        use-public-rspm: true
+    - name: Install R dependencies
+      if: runner.os != 'Linux' || runner.arch != 'ARM64'
+      shell: Rscript {0}
+      run: install.packages(c("jsonlite", "digest"))
+    - name: Install and test the R source bundle
+      if: runner.os != 'Linux' || runner.arch != 'ARM64'
+      shell: bash
+      run: |
+        R CMD INSTALL dist/packages/release/*_r_*.tar.gz
+        Rscript r-package/tests/api.R
+    - uses: julia-actions/setup-julia@v2
+      with:
+        version: '1.10'
+    - name: Install and test the bundled Julia package
+      shell: julia --project=dist/packages/stage/julia --color=yes {0}
+      env:
+        JULIA_PKG_PRECOMPILE_AUTO: "0"
+      run: |
+        using Pkg
+        Pkg.instantiate()
+        Pkg.build()
+        Pkg.test()

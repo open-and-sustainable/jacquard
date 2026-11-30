@@ -20,7 +20,8 @@ Contracts describe caller-defined fields. The same core supports a participant
 count, an inventory count, a place name, or an amount without embedding a project's
 subject matter in its rules.
 
-The Go library, CLI, and C exports run document checking and size audits, and
-validate their request/report interfaces. See [getting started](getting-started.md)
+The Go library, CLI, C exports, and [Python](python.md), [R](r.md), and
+[Julia](julia.md) packages run document checking and size audits and validate
+their request/report interfaces. See [getting started](getting-started.md)
 for a complete Go example and [schemas and validation](schemas-validation.md) for
 the separate validation helpers.

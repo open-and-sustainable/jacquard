@@ -19,3 +19,12 @@ go.work.sum
 /docs/.sass-cache/
 /docs/.bundle/
 __pycache__/
+
+# Generated language-package files
+/python/dist/
+/python/src/jacquard_py/_native/
+/r-package/inst/native/
+/r-package/src/*.o
+/julia/Jacquard/deps/lib/
+/julia/Jacquard/Manifest.toml
+/julia/Jacquard/deps/build.log

@@ -59,6 +59,14 @@ jobs:
       - name: Test native CLI and C exports before upload
         shell: bash
         run: python test/shared_library_test.py dist/jacquard_${{ matrix.platform }}.${{ matrix.extension }} dist/jacquard_${{ matrix.platform }}${{ matrix.executable_extension }}
+      - name: Build and test Python, R, and Julia release packages
+        uses: ./.github/actions/packages
+        with:
+          library: dist/jacquard_${{ matrix.platform }}.${{ matrix.extension }}
+          tag: ${{ github.event.release.tag_name }}
+        env:
+          JACQUARD_FIXTURES: ${{ github.workspace }}/test/fixtures
+          JACQUARD_CLI: ${{ github.workspace }}/dist/jacquard_${{ matrix.platform }}${{ matrix.executable_extension }}
       - name: Attach CLI, library, and header to the GitHub Release
         uses: softprops/action-gh-release@v2
         with:
@@ -67,6 +75,7 @@ jobs:
             dist/jacquard_${{ matrix.platform }}${{ matrix.executable_extension }}
             dist/jacquard_${{ matrix.platform }}.${{ matrix.extension }}
             dist/jacquard_${{ matrix.platform }}.h
+            dist/packages/release/*
       - name: Upload license
         if: matrix.platform == 'linux_amd64'
         uses: softprops/action-gh-release@v2

@@ -3,6 +3,7 @@ title: "Jacquard - Deterministic evidence checking for AI-assisted knowledge syn
 message: >-
   If you use Jacquard, please cite it using the metadata in this file.
 type: software
+version: "0.1.0"
 authors:
   - given-names: Riccardo
     family-names: Boero
@@ -17,8 +18,9 @@ abstract: >-
   documents through schema and claim-rule validation, exact quote location and
   mismatch diagnosis, text and numeric support, and per-claim evidence reports.
   Size audits count retention across filtering stages and item-size buckets.
-  Its Go library, command-line tool, and C shared library provide reproducible
-  JSON reports using explicit rules and arbitrary-precision numbers.
+  Its Go library, command-line tool, C shared library, and Python, R, and Julia
+  packages provide reproducible JSON reports using explicit rules and
+  arbitrary-precision numbers.
 keywords:
   - AI-assisted knowledge synthesis
   - Knowledge synthesis

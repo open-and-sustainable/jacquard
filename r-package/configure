@@ -1,0 +1,3 @@
+#!/bin/sh
+set -e
+"${R_HOME}/bin/Rscript" tools/install-native.R

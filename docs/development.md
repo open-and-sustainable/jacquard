@@ -23,6 +23,10 @@ The public Go API is exposed by the root `jacquard` package:
 | `internal/validation/schemas/` | Embedded JSON schema files |
 | `cmd/jacquard/` | Checking, auditing, JSON Lines, validation, and schema-display CLI |
 | `utils/sharedlib/` | C exports and string ownership boundary |
+| `utils/packages.py` | Common-version checks and native language-package builds |
+| `python/` | Python package, platform-wheel hook, and installed-package tests |
+| `r-package/` | R package, registered C bridge, help pages, and tests |
+| `julia/Jacquard/` | Julia package, native install hook, and tests |
 | `test/` | Public API examples, integration fixtures, and FFI smoke test |
 | `docs/` | User/integrator/contributor guide using the GreenDoc theme |
 | `.github/workflows/` | Go checks and native CLI/library release builds |
@@ -74,6 +78,37 @@ The test suite uses synthetic documents and populations stored in this repositor
 It runs without credentials, model answers, private data, or an external corpus.
 The [testing guide](testing.md) lists executable coverage and contract scenarios.
 
+## Language packages and releases
+
+`python3 utils/packages.py version` checks that `CITATION.cff`, Python's
+`pyproject.toml`, R's `DESCRIPTION`, and Julia's `Project.toml` contain the same
+release version. Update those four entries together. Release tags use `v` followed
+by that version; package builds reject a different tag. The Go binary's release
+build embeds the same tag in its reports.
+
+To build packages from a native shared library, install Python build tools into
+a virtual environment and run:
+
+```sh
+python -m pip install build hatchling
+# Linux wheel repair also requires auditwheel and patchelf.
+python utils/packages.py build --library dist/jacquard.so
+```
+
+Use a fresh output directory (`--output` overrides `dist/packages`). The builder
+creates a platform wheel, an R source bundle, a Julia archive, and a native-library
+SHA-256 file under `dist/packages/release/`. Each package includes the same native
+library and Apache license. Linux wheels are checked and repaired for glibc 2.34+.
+R source bundles include the native library and compile only the R bridge.
+
+CI installs the produced Python and R distributions and tests the staged Julia
+package with its bundled library. Python and Julia run on all five native targets;
+R runs on Linux amd64, macOS amd64/arm64, and Windows amd64. Dependencies are
+downloaded during setup. Package tests use the shared synthetic fixtures and make
+no network calls. The release workflow attaches these bundles permanently to the
+GitHub Release alongside the CLI, library, and header. It does not publish to
+PyPI, CRAN, or the Julia General registry.
+
 ## Documentation
 
 Configure the site title, description, navigation, colors, and artwork paths in
@@ -92,7 +127,7 @@ record the actual release date, and start a new unreleased entry.
 
 Keep `CITATION.cff`, the README citation, and the documentation home-page citation
 consistent. The CFF records the title, author, ORCID, affiliation, repository,
-documentation URL, abstract, keywords, and license. Add version, release date,
+documentation URL, abstract, keywords, license, and common package version. Add release date,
 DOI, and the DOI identifier entry when those values exist. The Go API reference
 is generated from source comments and executable examples when the module is
 published and indexed by pkg.go.dev.

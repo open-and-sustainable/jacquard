@@ -1,0 +1,15 @@
+Package: jacquard
+Type: Package
+Title: Deterministic Evidence Checking for AI-Assisted Knowledge Synthesis
+Version: 0.1.0
+Authors@R: person("Riccardo", "Boero", email = "ribo@nilu.no", role = c("aut", "cre"), comment = c(ORCID = "0000-0002-7468-9096"))
+Description: Check extracted claims against source documents and audit retention
+    by item size using the Jacquard native library. Provides parsed reports and
+    exact JSON interfaces that preserve arbitrary-precision integer values.
+License: Apache License (== 2.0)
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: jsonlite, digest
+NeedsCompilation: yes
+URL: https://open-and-sustainable.github.io/jacquard/r.html
+BugReports: https://github.com/open-and-sustainable/jacquard/issues

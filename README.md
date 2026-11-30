@@ -13,7 +13,7 @@ Jacquard is open science software for deterministic evidence checking in
 AI-assisted knowledge synthesis. It validates extraction schemas and claim rules,
 locates exact quotes, and checks text and numeric support. It produces reproducible
 per-claim evidence reports and retention tables by item size through a Go library,
-command-line tool, and C shared library.
+command-line tool, C shared library, and Python, R, and Julia packages.
 
 The [checker contract](docs/checker-contract.md) defines output structure, quote
 fidelity, text and numeric support, per-claim evidence reports, and size-based
@@ -53,6 +53,22 @@ Use `jacquard.Check(input)` for evidence checking and `jacquard.AuditSizes(input
 for population audits. `CheckJSON` and `AuditSizesJSON` accept JSON requests and
 return canonical report JSON. See the [Go usage example](docs/getting-started.md)
 for a complete program. Schema helpers and interface validators are also available.
+
+## Python, R, and Julia
+
+The consumer packages wrap the same native checker and share its release version:
+
+| Language | Package | Guide |
+| --- | --- | --- |
+| Python | `jacquard_py` | [Installation and usage](docs/python.md) |
+| R | `jacquard` | [Installation and usage](docs/r.md) |
+| Julia | `Jacquard` | [Installation and usage](docs/julia.md) |
+
+GitHub release bundles include the native library. Python wheels and Julia
+archives need no compiler; R source bundles compile a small C interface using
+R's build tools. All packages expose checking, size audits, four structural
+validators, and exact JSON access. Package source and synthetic tests live in
+`python/`, `r-package/`, and `julia/Jacquard/`.
 
 ## Documentation
 

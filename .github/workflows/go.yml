@@ -64,6 +64,13 @@ jobs:
       - name: Test native C exports and CLI parity
         shell: bash
         run: python test/shared_library_test.py dist/${{ matrix.library }} dist/${{ matrix.cli }}
+      - name: Build and test Python, R, and Julia packages
+        uses: ./.github/actions/packages
+        with:
+          library: dist/${{ matrix.library }}
+        env:
+          JACQUARD_FIXTURES: ${{ github.workspace }}/test/fixtures
+          JACQUARD_CLI: ${{ github.workspace }}/dist/${{ matrix.cli }}
 
   interfaces:
     name: Formatting
@@ -78,3 +85,8 @@ jobs:
         run: test -z "$(gofmt -l .)"
       - name: Check excluded local notes
         run: test -z "$(git ls-files -- 'jacquard-specification*.md')"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check common release version
+        run: python utils/packages.py version
