@@ -10,7 +10,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: actions/setup-python@v5
+    - uses: actions/setup-python@v7
       with:
         python-version: "3.12"
     - name: Install Python build tools
@@ -51,7 +51,7 @@ runs:
       run: |
         R CMD INSTALL dist/packages/release/*_r_*.tar.gz
         Rscript r-package/tests/api.R
-    - uses: julia-actions/setup-julia@v2
+    - uses: julia-actions/setup-julia@v3
       with:
         version: '1.10'
     - name: Install and test the bundled Julia package

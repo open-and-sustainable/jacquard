@@ -38,12 +38,12 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache: true
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.x"
       - name: Build native CLI, shared library, and header
@@ -68,7 +68,7 @@ jobs:
           JACQUARD_FIXTURES: ${{ github.workspace }}/test/fixtures
           JACQUARD_CLI: ${{ github.workspace }}/dist/jacquard_${{ matrix.platform }}${{ matrix.executable_extension }}
       - name: Attach CLI, library, and header to the GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           fail_on_unmatched_files: true
           files: |
@@ -78,7 +78,7 @@ jobs:
             dist/packages/release/*
       - name: Upload license
         if: matrix.platform == 'linux_amd64'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           fail_on_unmatched_files: true
           files: LICENSE
