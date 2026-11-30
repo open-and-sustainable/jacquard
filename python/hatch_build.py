@@ -14,6 +14,18 @@ from hatchling.builders.hooks.plugin.interface import BuildHookInterface
 class CustomBuildHook(BuildHookInterface):
     def initialize(self, version, build_data):
         root = Path(self.root)
+        license_path = root / "LICENSE"
+        if not license_path.is_file():
+            license_path = root.parent / "LICENSE"
+        if not license_path.is_file():
+            raise RuntimeError("The Jacquard Apache license file is missing")
+        destination = "LICENSE" if self.target_name == "sdist" else "jacquard_py/LICENSE"
+        build_data["force_include"][str(license_path)] = destination
+        if self.target_name == "sdist":
+            fixtures = root.parent / "test" / "fixtures"
+            if fixtures.is_dir():
+                build_data["force_include"][str(fixtures)] = "tests/fixtures"
+            return
         architecture = {"x86_64": "amd64", "amd64": "amd64", "arm64": "arm64", "aarch64": "arm64"}.get(platform.machine().lower())
         system = platform.system().lower()
         if architecture is None or system not in {"linux", "darwin", "windows"} or (system == "windows" and architecture != "amd64"):
@@ -37,11 +49,6 @@ class CustomBuildHook(BuildHookInterface):
             if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
                 raise RuntimeError("Native-library checksum mismatch")
         build_data["force_include"][str(path)] = f"jacquard_py/_native/{filename}"
-        license_path = root.parent / "LICENSE"
-        if not license_path.is_file():
-            license_path = root / "LICENSE"
-        if license_path.is_file():
-            build_data["force_include"][str(license_path)] = "jacquard_py/LICENSE"
         if system == "linux":
             arch = "x86_64" if architecture == "amd64" else "aarch64"
             tag = f"linux_{arch}"

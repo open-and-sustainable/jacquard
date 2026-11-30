@@ -8,7 +8,8 @@ import unittest
 
 import jacquard_py as jacquard
 
-FIXTURES = Path(os.environ.get("JACQUARD_FIXTURES", Path(__file__).resolve().parents[2] / "test/fixtures"))
+LOCAL_FIXTURES = Path(__file__).parent / "fixtures"
+FIXTURES = Path(os.environ.get("JACQUARD_FIXTURES", LOCAL_FIXTURES if LOCAL_FIXTURES.is_dir() else Path(__file__).resolve().parents[2] / "test/fixtures"))
 
 
 def fixture(name):
