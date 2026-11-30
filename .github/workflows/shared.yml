@@ -56,7 +56,13 @@ jobs:
       - name: Upload library and generated header
         uses: softprops/action-gh-release@v2
         with:
+          fail_on_unmatched_files: true
           files: |
             dist/jacquard_${{ matrix.platform }}.${{ matrix.extension }}
             dist/jacquard_${{ matrix.platform }}.h
-            LICENSE
+      - name: Upload license
+        if: matrix.platform == 'linux_amd64'
+        uses: softprops/action-gh-release@v2
+        with:
+          fail_on_unmatched_files: true
+          files: LICENSE
