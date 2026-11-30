@@ -8,6 +8,12 @@ layout: default
 The C exports run document checks, compute size audits, and validate JSON
 interfaces using the same operations as native Go callers and the CLI.
 
+Download native libraries and matching C headers from
+[GitHub Releases](https://github.com/open-and-sustainable/jacquard/releases).
+Each release includes Linux amd64/arm64, macOS amd64/arm64, and Windows amd64 builds,
+alongside the CLI executables. Release downloads are retained independently of
+Actions artifacts. The shared-library source is in `utils/sharedlib/`.
+
 ## Build
 
 From the repository root, with Go and a C compiler:

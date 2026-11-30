@@ -31,5 +31,5 @@ Releases use semantic versioning as in `MAJOR.MINOR.PATCH`.
 - Synthetic computed-report tests, cross-platform native C/CLI parity checks,
   and executable Go examples.
 - User and API documentation, citation metadata, and Apache-2.0 licensing.
-- Native shared libraries and C headers for Linux amd64/arm64, macOS amd64/arm64,
-  and Windows amd64.
+- Native CLI executables, shared libraries, and C headers attached to GitHub
+  Releases for Linux amd64/arm64, macOS amd64/arm64, and Windows amd64.

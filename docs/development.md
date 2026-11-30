@@ -25,7 +25,7 @@ The public Go API is exposed by the root `jacquard` package:
 | `utils/sharedlib/` | C exports and string ownership boundary |
 | `test/` | Public API examples, integration fixtures, and FFI smoke test |
 | `docs/` | User/integrator/contributor guide using the GreenDoc theme |
-| `.github/workflows/` | Go checks and native shared-library release builds |
+| `.github/workflows/` | Go checks and native CLI/library release builds |
 
 The root contains one Go source file, `jacquard.go`. It exposes the public API and
 delegates to the internal packages. Unit tests sit beside the implementation;

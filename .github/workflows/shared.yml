@@ -1,4 +1,4 @@
-name: Build Shared Libraries
+name: Build Release Downloads
 
 on:
   release:
@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   build:
-    name: Shared library (${{ matrix.platform }})
+    name: Native release (${{ matrix.platform }})
     strategy:
       fail-fast: false
       matrix:
@@ -17,18 +17,23 @@ jobs:
           - os: ubuntu-latest
             platform: linux_amd64
             extension: so
+            executable_extension: ""
           - os: ubuntu-24.04-arm
             platform: linux_arm64
             extension: so
+            executable_extension: ""
           - os: macos-15-intel
             platform: darwin_amd64
             extension: dylib
+            executable_extension: ""
           - os: macos-latest
             platform: darwin_arm64
             extension: dylib
+            executable_extension: ""
           - os: windows-latest
             platform: windows_amd64
             extension: dll
+            executable_extension: ".exe"
     runs-on: ${{ matrix.os }}
     permissions:
       contents: write
@@ -41,23 +46,25 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - name: Build native shared library and header
+      - name: Build native CLI, shared library, and header
         shell: bash
         run: |
           mkdir -p dist
           go mod download
+          go build -ldflags "-X github.com/open-and-sustainable/jacquard/internal/buildinfo.version=${JACQUARD_VERSION}" -o dist/jacquard_${{ matrix.platform }}${{ matrix.executable_extension }} ./cmd/jacquard
           go build -buildmode=c-shared -ldflags "-X github.com/open-and-sustainable/jacquard/internal/buildinfo.version=${JACQUARD_VERSION}" -o dist/jacquard_${{ matrix.platform }}.${{ matrix.extension }} ./utils/sharedlib
         env:
           CGO_ENABLED: "1"
           JACQUARD_VERSION: ${{ github.event.release.tag_name }}
-      - name: Test C exports before upload
+      - name: Test native CLI and C exports before upload
         shell: bash
-        run: python test/shared_library_test.py dist/jacquard_${{ matrix.platform }}.${{ matrix.extension }}
-      - name: Upload library and generated header
+        run: python test/shared_library_test.py dist/jacquard_${{ matrix.platform }}.${{ matrix.extension }} dist/jacquard_${{ matrix.platform }}${{ matrix.executable_extension }}
+      - name: Attach CLI, library, and header to the GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           fail_on_unmatched_files: true
           files: |
+            dist/jacquard_${{ matrix.platform }}${{ matrix.executable_extension }}
             dist/jacquard_${{ matrix.platform }}.${{ matrix.extension }}
             dist/jacquard_${{ matrix.platform }}.h
       - name: Upload license

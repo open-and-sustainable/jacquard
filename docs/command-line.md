@@ -5,7 +5,13 @@ layout: default
 
 # Command line
 
-Build the command:
+Download the native executable for your platform from
+[GitHub Releases](https://github.com/open-and-sustainable/jacquard/releases).
+Filenames include the platform, such as `jacquard_linux_amd64` or
+`jacquard_windows_amd64.exe`. On Linux and macOS, make the downloaded file executable
+with `chmod +x`. Release downloads are retained independently of Actions artifacts.
+
+The command's source is in `cmd/jacquard/`. Build it from a checkout with:
 
 ```sh
 go build -o bin/jacquard ./cmd/jacquard

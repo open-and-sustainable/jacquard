@@ -19,10 +19,15 @@ The [checker contract](docs/checker-contract.md) defines output structure, quote
 fidelity, text and numeric support, per-claim evidence reports, and size-based
 filter audits.
 
-## Installation (Go)
+## Installation
 
-Go 1.26 or later and a C compiler for the optional shared library are required.
-From this checkout:
+Native CLI executables, C shared libraries, and C headers are available from
+[GitHub Releases](https://github.com/open-and-sustainable/jacquard/releases).
+These downloads stay attached to their release and are separate from temporary
+Actions artifacts. The CLI and library source are included in this repository.
+
+To build from source, use Go 1.26 or later. Building the optional shared library
+also requires a C compiler. From this checkout:
 
 ```sh
 go test ./...
