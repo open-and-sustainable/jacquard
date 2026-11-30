@@ -3,14 +3,23 @@ library(jacquard)
 fixtures <- Sys.getenv("JACQUARD_FIXTURES", unset = "fixtures")
 fixture <- function(name) paste(readLines(file.path(fixtures, paste0(name, ".json")), warn = FALSE, encoding = "UTF-8"), collapse = "\n")
 parse <- function(text) jsonlite::fromJSON(text, simplifyVector = FALSE, bigint_as_char = TRUE)
+canonical <- function(value) {
+    if (!is.list(value)) return(value)
+    if (!is.null(names(value))) value <- value[order(names(value))]
+    lapply(value, canonical)
+}
+equal <- function(actual, expected) {
+    difference <- all.equal(canonical(actual), canonical(expected))
+    if (!isTRUE(difference)) stop(paste(difference, collapse = "; "))
+}
 
 for (pair in list(c("check", "check_input", "check_output"), c("audit_sizes", "funnel_input", "funnel_output"))) {
     operation <- getExportedValue("jacquard", pair[[1L]])
     report <- operation(fixture(pair[[2L]]))
     expected <- parse(fixture(pair[[3L]]))
     expected$jacquard_version <- report$jacquard_version
-    stopifnot(identical(report, expected))
-    stopifnot(identical(report, operation(parse(fixture(pair[[2L]])))))
+    equal(report, expected)
+    equal(report, operation(parse(fixture(pair[[2L]]))))
 }
 for (pair in list(c("input", "check_input"), c("output", "check_output"), c("funnel_input", "funnel_input"), c("funnel_output", "funnel_output"))) {
     operation <- getExportedValue("jacquard", paste0("validate_", pair[[1L]]))

@@ -47,6 +47,10 @@ class CustomBuildHook(BuildHookInterface):
             tag = f"linux_{arch}"
         elif system == "darwin":
             major, minor = platform.mac_ver()[0].split(".")[:2]
+            # macOS 11+ wheel tags use the major OS release with minor zero.
+            # Tags such as macosx_15_7 are absent from pip's supported tag list.
+            if int(major) >= 11:
+                minor = "0"
             arch = "x86_64" if architecture == "amd64" else "arm64"
             tag = f"macosx_{major}_{minor}_{arch}"
         else:
