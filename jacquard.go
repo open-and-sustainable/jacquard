@@ -1,21 +1,21 @@
-// Package jacquard performs deterministic evidence checking for AI-assisted
+// Package jacquard performs deterministic evidence verification for AI-assisted
 // knowledge synthesis.
 //
-// # Checking operations
+// # Evidence verification and size audits
 //
-// [Check] validates an extraction's schema and claim rules, locates exact quotes,
-// checks text and numeric support, and produces an evidence report. [AuditSizes]
+// [Check] validates an extraction against its schema and claim rules, locates
+// exact quotes, and reports whether they support the extracted values. [AuditSizes]
 // computes retention counts by filtering stage, field, and size bucket.
 // [CheckJSON] and [AuditSizesJSON] accept JSON requests and return canonical reports.
 // Invalid requests return *[OperationError]; negative findings return a report.
 //
 // # Supported interfaces
 //
-//   - [Input] and [Output]: document checker requests and reports.
+//   - [Input] and [Output]: evidence verification requests and reports.
 //   - [FunnelInput] and [FunnelOutput]: population size audit requests and reports.
 //
 // [Contract] declares a caller's extraction schema, claim selectors, and record
-// rules. The types represent document-checking and population audit data.
+// rules.
 //
 // # Validation functions
 //
@@ -65,14 +65,16 @@ import (
 // Use errors.As to inspect Code and Message.
 type OperationError = contract.OperationError
 
-// Check evaluates an extraction against its schema, claim rules, and source text.
-// It returns quote locations, value support, format findings, and claim summaries.
+// Check validates an extraction against its schema and claim rules and verifies
+// the cited evidence against the source text. It returns quote locations, value
+// support, format findings, and claim summaries.
 // Invalid requests/contracts return *OperationError; negative findings return a
 // report and a nil error. Input text and extraction bytes are not modified.
 func Check(input Input) (Output, error) { return checker.Check(input) }
 
-// CheckJSON accepts one UTF-8 JSON checker request and returns a canonical report.
-// Object keys are sorted recursively and numbers retain arbitrary precision.
+// CheckJSON accepts one UTF-8 JSON evidence verification request and returns a
+// canonical report. Object keys are sorted recursively and numbers retain
+// arbitrary precision.
 // Malformed requests and operation failures return *OperationError; unsupported
 // claims produce a report. Explicit contract fields are included in its hash.
 func CheckJSON(input []byte) ([]byte, error) { return checker.CheckJSON(input) }
@@ -102,7 +104,7 @@ type RecordRule = contract.RecordRule
 // Schema is the caller's self-contained draft-07 JSON Schema.
 type Contract = contract.Contract
 
-// Input is one document, its parsed extraction, and a checking contract.
+// Input is one document, its parsed extraction, and a verification contract.
 type Input = contract.Input
 
 // Issue is a deterministic finding at a JSON Pointer in the checked value.
@@ -134,7 +136,7 @@ type RuleIdentity = contract.RuleIdentity
 // Summary counts mutually exclusive claim evidence statuses.
 type Summary = contract.Summary
 
-// Output represents a document-checking report.
+// Output represents an evidence verification report.
 type Output = contract.Output
 
 // Measurement distinguishes a parsed nonnegative integer from missing/unreadable data.
@@ -158,7 +160,7 @@ type FunnelOutput = contract.FunnelOutput
 // Use errors.As to distinguish these findings from schema/configuration errors.
 type Error = validation.Error
 
-// Result is the JSON result of interface validation, distinct from a checking report.
+// Result is the JSON result of interface validation.
 // A schema/configuration error populates Error; instance findings populate Issues.
 type Result = validation.Result
 
@@ -178,7 +180,7 @@ func SchemaTypes() []string { return validation.SchemaTypes() }
 //   - An error if the kind is unsupported.
 func Schema(kind string) ([]byte, error) { return validation.Schema(kind) }
 
-// ValidateInput validates the shape of a document checker request.
+// ValidateInput validates the shape of an evidence verification request.
 //
 // Parameters:
 //   - input: One UTF-8 JSON request containing document, extraction, and contract.
@@ -188,7 +190,7 @@ func Schema(kind string) ([]byte, error) { return validation.Schema(kind) }
 // the extraction schema embedded in the contract.
 func ValidateInput(input string) error { return validation.ValidateInput(input) }
 
-// ValidateOutput validates the shape of a document checker report.
+// ValidateOutput validates the shape of an evidence verification report.
 //
 // Parameters:
 //   - output: One UTF-8 JSON report, including format findings, claims, and summary.
@@ -225,8 +227,8 @@ func ValidateFunnelOutput(output string) error { return validation.ValidateFunne
 //
 // Returns nil for a valid instance, *[Error] for malformed/invalid instance JSON,
 // or an ordinary error if the schema is unavailable or cannot be compiled.
-// Findings are sorted by JSON Pointer, code, then message. This is interface
-// shape validation, not execution of the document checker or population audit.
+// Findings are sorted by JSON Pointer, code, then message. Use [Check] or
+// [AuditSizes] to compute an evidence report or a size audit.
 func Validate(instance, kind string) error { return validation.Validate(instance, kind) }
 
 // ValidateJSON validates one UTF-8 JSON value against a self-contained draft-07
@@ -253,5 +255,4 @@ func ValidateJSON(instance, schema []byte) ([]Issue, error) {
 //
 // A nil error produces Valid=true and an empty, non-nil Issues slice. A *[Error]
 // supplies instance findings; any other error supplies the Error message.
-// ResultFor does not run validation or evidence checking itself.
 func ResultFor(err error) Result { return validation.ResultFor(err) }

@@ -5,23 +5,22 @@ layout: default
 
 # Jacquard
 
-Deterministic evidence checking for AI-assisted knowledge synthesis.
+Deterministic evidence verification for AI-assisted knowledge synthesis.
 
-Jacquard is open science software for deterministic evidence checking in
-AI-assisted knowledge synthesis. It validates extraction schemas and claim rules,
-locates exact quotes, checks text and numeric support, and produces per-claim
-evidence reports. Size audits count retention across filtering stages. Go,
-command-line, C, Python, R, and Julia interfaces run the same checking operations.
+Jacquard is open science software that verifies extracted claims against their
+source documents. It locates quotes verbatim and reports whether each quote
+supports the extracted text or number under the configured rules. Verification
+establishes documentary support within the supplied source text.
 
-The [checker contract](checker-contract.md) defines five areas: contract validation,
-exact quote checking, value support, evidence reporting, and filter-size auditing.
-Validation produces reproducible findings with JSON Pointers to the affected values.
+Jacquard also validates extractions against schemas and claim rules and audits
+retention by item size across filtering stages. The Go, command-line, C, Python,
+R, and Julia interfaces use the same rules and report formats.
 
 ## Start here
 
 - [Main features](main-features.md)
 - [Getting started](getting-started.md)
-- [Checker contract](checker-contract.md)
+- [Verification contract](checker-contract.md)
 - [Schemas and validation](schemas-validation.md)
 - [Command line](command-line.md)
 - [C shared library](cshared-library.md)
@@ -37,7 +36,7 @@ Rules are explicit, and findings are inspectable. The project uses the
 
 ## Citation
 
-> Boero, R. Jacquard - Deterministic evidence checking for AI-assisted knowledge synthesis. Software. [GitHub](https://github.com/open-and-sustainable/jacquard).
+> Boero, R. Jacquard - Deterministic evidence verification for AI-assisted knowledge synthesis. Software. [GitHub](https://github.com/open-and-sustainable/jacquard).
 
 Machine-readable [citation metadata](https://github.com/open-and-sustainable/jacquard/blob/main/CITATION.cff)
 is maintained with the source.

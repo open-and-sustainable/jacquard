@@ -1,15 +1,16 @@
-// Package main provides C-compatible exports for Jacquard checking and validation.
+// Package main provides C-compatible exports for Jacquard evidence verification,
+// size audits, and JSON interface validation.
 //
 // # Exported functions
 //
-// [RunCheck] evaluates document extractions and [RunAuditSizes] computes population
+// [RunCheck] verifies documentary evidence and [RunAuditSizes] computes population
 // audits. Both return canonical ok/report or ok/error JSON envelopes.
 //
-// [RunValidationInput] and [RunValidationOutput] validate document checker
+// [RunValidationInput] and [RunValidationOutput] validate evidence verification
 // requests and reports. [RunValidationFunnelInput] and [RunValidationFunnelOutput]
 // validate population audit requests and reports. These functions use the same
-// root jacquard package as native Go callers and the CLI. They check interface
-// shapes; they do not perform evidence checking or compute an audit.
+// root jacquard package as native Go callers and the CLI. The validators check
+// interface shapes.
 //
 // # Parameters and results
 //

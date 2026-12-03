@@ -1,4 +1,4 @@
-"""Deterministic evidence checking using Jacquard's native library.
+"""Deterministic evidence verification using Jacquard's native library.
 
 ``check`` and ``audit_sizes`` accept a request dictionary or JSON string and
 return parsed reports. Their ``_json`` counterparts return the exact native JSON
@@ -34,7 +34,7 @@ def _request(value):
 
 
 def check_json(request: str) -> str:
-    """Return the exact native checker envelope for one JSON request string."""
+    """Return the exact native evidence verification envelope for a JSON request."""
     return call("RunCheck", request)
 
 
@@ -52,7 +52,7 @@ def _report(raw):
 
 
 def check(request):
-    """Return a parsed evidence report; negative findings remain in the report.
+    """Verify documentary evidence and return a parsed report with all findings.
 
     Operational failures raise OperationError. Python integers retain exact count
     and amount values. Use check_json to retain canonical serialization.
@@ -66,12 +66,12 @@ def audit_sizes(request):
 
 
 def validate_input_json(request: str) -> str:
-    """Return the native structural validation result for a checker request."""
+    """Return the native structural validation result for a verification request."""
     return call("RunValidationInput", request)
 
 
 def validate_output_json(request: str) -> str:
-    """Return the native structural validation result for a checker report."""
+    """Return the native structural validation result for a verification report."""
     return call("RunValidationOutput", request)
 
 
@@ -93,12 +93,12 @@ def _validation(function, request):
 
 
 def validate_input(request):
-    """Return validity and issues for a checker request's JSON structure."""
+    """Return validity and issues for a verification request's JSON structure."""
     return _validation(validate_input_json, request)
 
 
 def validate_output(request):
-    """Return validity and issues for a checker report's JSON structure."""
+    """Return validity and issues for a verification report's JSON structure."""
     return _validation(validate_output_json, request)
 
 

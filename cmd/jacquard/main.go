@@ -21,7 +21,7 @@ func run(args []string, input io.Reader, output, stderr io.Writer) int {
 		return 2
 	}
 	if args[0] == "-h" || args[0] == "--help" || args[0] == "help" {
-		fmt.Fprintln(output, "jacquard check: check extracted claims; jacquard audit-sizes: audit filtering by size; jacquard validate: validate JSON interfaces; jacquard schema: print an interface schema")
+		fmt.Fprintln(output, "jacquard check: verify evidence for extracted claims; jacquard audit-sizes: audit filtering by size; jacquard validate: validate JSON interfaces; jacquard schema: print an interface schema")
 		return 0
 	}
 	if args[0] == "check" || args[0] == "audit-sizes" {

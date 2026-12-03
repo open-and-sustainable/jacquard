@@ -21,7 +21,7 @@ The public Go API is exposed by the root `jacquard` package:
 | `internal/buildinfo/` | Software version included in reports |
 | `internal/validation/` | Validation implementation, schema loading, and unit tests |
 | `internal/validation/schemas/` | Embedded JSON schema files |
-| `cmd/jacquard/` | Checking, auditing, JSON Lines, validation, and schema-display CLI |
+| `cmd/jacquard/` | Evidence verification, size audits, JSON Lines, validation, and schema-display CLI |
 | `utils/sharedlib/` | C exports and string ownership boundary |
 | `utils/packages.py` | Common-version checks and native language-package builds |
 | `python/` | Python package, platform-wheel hook, and installed-package tests |
@@ -33,8 +33,9 @@ The public Go API is exposed by the root `jacquard` package:
 
 The root contains one Go source file, `jacquard.go`. It exposes the public API and
 delegates to the internal packages. Unit tests sit beside the implementation;
-public API examples and cross-package tests live in `test/`. The [checker contract](checker-contract.md)
-defines the document-checking and audit data formats and rules.
+public API examples and cross-package tests live in `test/`. The
+[verification contract](checker-contract.md) defines the data formats and rules
+for evidence verification and size audits.
 
 ## Go documentation
 

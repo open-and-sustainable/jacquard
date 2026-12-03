@@ -3,8 +3,9 @@
 \alias{audit_sizes}
 \alias{check_json}
 \alias{audit_sizes_json}
-\title{Check extracted claims and audit retention by size}
-\description{Compute deterministic evidence reports using the Jacquard native library.}
+\title{Verify evidence for extracted claims and audit retention by size}
+\description{Verify documentary support under explicit rules and compute retention
+counts by item size using the Jacquard native library.}
 \usage{
 check(request)
 audit_sizes(request)

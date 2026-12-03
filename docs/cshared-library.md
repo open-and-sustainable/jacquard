@@ -5,7 +5,7 @@ layout: default
 
 # C-shared library
 
-The C exports run document checks, compute size audits, and validate JSON
+The C exports verify evidence, compute size audits, and validate JSON
 interfaces using the same operations as native Go callers and the CLI.
 
 Download native libraries and matching C headers from

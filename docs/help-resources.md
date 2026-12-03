@@ -9,7 +9,7 @@ Report bugs and feature requests in the
 [issue tracker](https://github.com/open-and-sustainable/jacquard/issues).
 Include the Go version and a minimal reproduction.
 
-- [Checker contract](checker-contract.md)
+- [Verification contract](checker-contract.md)
 - [Schemas and validation](schemas-validation.md)
 - [Development](development.md)
 - [Security reporting](https://github.com/open-and-sustainable/jacquard/blob/main/SECURITY.md)

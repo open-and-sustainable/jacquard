@@ -55,7 +55,7 @@
     result$report
 }
 
-#' Check extracted claims against a source document.
+#' Verify documentary evidence for extracted claims.
 #' @param request A request list or UTF-8 JSON string.
 #' @return A report list. Large integers are retained as decimal strings.
 #' @export
@@ -67,7 +67,7 @@ check <- function(request) .report(check_json(.request(request)))
 #' @export
 audit_sizes <- function(request) .report(audit_sizes_json(.request(request)))
 
-#' Return the exact native JSON checker envelope.
+#' Return the exact native JSON evidence verification envelope.
 #' @param request A UTF-8 JSON string.
 #' @return The unchanged JSON envelope with ok and report or error.
 #' @export
@@ -85,10 +85,10 @@ audit_sizes_json <- function(request) .call_native("RunAuditSizes", request)
     result
 }
 
-#' Validate a checker request's JSON structure.
+#' Validate a verification request's JSON structure.
 #' @export
 validate_input <- function(request) .validation(validate_input_json, request)
-#' Validate a checker report's JSON structure.
+#' Validate a verification report's JSON structure.
 #' @export
 validate_output <- function(request) .validation(validate_output_json, request)
 #' Validate an audit request's JSON structure.
@@ -97,10 +97,10 @@ validate_funnel_input <- function(request) .validation(validate_funnel_input_jso
 #' Validate an audit report's JSON structure.
 #' @export
 validate_funnel_output <- function(request) .validation(validate_funnel_output_json, request)
-#' Return a checker request's exact JSON validation result.
+#' Return a verification request's exact JSON validation result.
 #' @export
 validate_input_json <- function(request) .call_native("RunValidationInput", request)
-#' Return a checker report's exact JSON validation result.
+#' Return a verification report's exact JSON validation result.
 #' @export
 validate_output_json <- function(request) .call_native("RunValidationOutput", request)
 #' Return an audit request's exact JSON validation result.

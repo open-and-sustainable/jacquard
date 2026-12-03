@@ -8,7 +8,7 @@ layout: default
 Use Go 1.26 or later, clone the repository, and run `go mod download` followed by
 `go test ./...`. A C compiler and Python 3 are needed for shared-library smoke tests.
 
-Follow the [checker contract](checker-contract.md), document exported APIs, format
+Follow the [verification contract](checker-contract.md), document exported APIs, format
 Go code with `gofmt`, and include focused tests for changed behavior. Keep the root
 Go source limited to the public entry point in `jacquard.go`. Implementation belongs
 under `internal/`, with unit tests beside it. Public API examples, integration

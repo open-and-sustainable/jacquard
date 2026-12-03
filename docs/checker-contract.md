@@ -1,25 +1,27 @@
 ---
-title: Checker Contract
+title: Verification Contract
 layout: default
 ---
 
-# Checker contract
+# Verification contract
+{: #checker-contract }
 
-This contract defines document-checking and filter-size audit data, rules, and
-report semantics.
+This contract defines the data formats, rules, and reports for evidence
+verification and filter-size audits.
 
 ## Operations and boundaries
 
-The root `jacquard` package provides two checking operations:
+The root `jacquard` package provides two operations:
 
-- `Check(Input)` returns a document-checking `Output`.
+- `Check(Input)` validates an extraction against its contract, verifies evidence
+  against the supplied source, and returns an `Output` report.
 - `AuditSizes(FunnelInput)` returns a population-size `FunnelOutput`.
 - `CheckJSON` and `AuditSizesJSON` accept JSON requests and return canonical report
   JSON. Invalid requests return an `OperationError` with `code` and `message`.
 
 The request/report types are:
 
-- `Input` and `Output` represent a document, its extraction, and checking findings.
+- `Input` and `Output` represent an evidence verification request and report.
 - `FunnelInput` and `FunnelOutput` represent a population and its size audit.
 
 The [Go validation APIs](schemas-validation.md), [CLI](command-line.md), and
@@ -27,11 +29,12 @@ The [Go validation APIs](schemas-validation.md), [CLI](command-line.md), and
 The CLI `check` and `audit-sizes` commands and C `RunCheck` and `RunAuditSizes`
 functions return `ok`/`report` or `ok`/`error` envelopes.
 
-The library is deterministic. It performs no model calls or network requests,
-does not modify source text, and checks documentary support rather than truth in
-the world.
+Verification establishes documentary support under the configured rules. Its scope
+is the supplied source text, the cited quotes, and the extracted values. The library
+runs deterministically and locally and preserves the source text as supplied.
 
-## Document checker input
+## Evidence verification input
+{: #document-checker-input }
 
 A request contains `document`, `extraction`, and `contract`.
 
@@ -99,7 +102,8 @@ is invalid. Omitting empty fields never overrides the caller's JSON Schema.
 
 First validate the extraction against `contract.schema`. If it fails, return
 `format.schema_valid=false`, `format.valid=false`, sorted schema issues, an empty
-`claims` array, and zero summary counts. No quote or value checking runs.
+`claims` array, and zero summary counts. Quote and value verification runs only
+after the extraction passes schema validation.
 
 If the schema passes, apply semantic rules to each selected claim:
 
@@ -119,14 +123,17 @@ amounts have null amount text, and quoted prose can describe the uncertainty.
 Qualification labels are checked for consistency, not inferred from natural language.
 `causal_scope` has no built-in vocabulary or requirement; callers declare those.
 
-Every evidence string must be exact. Every non-null as-written part must occur
-inside its own quote, using case-sensitive substring matching. A count's stated
-bounds must be supported under its declared count policy (see §3).
+Quote fidelity and value support also contribute to overall contract validity.
+Every evidence string must be exact.
+Every non-null as-written part must occur inside its own quote, using case-sensitive
+substring matching. A count's stated bounds must be supported under its declared
+count policy (see §3). The report records quote or value failures in both the claim
+status and the contract findings.
 
 A record rule selects records by `path` and requires nonempty evidence in at least
 one relative selector in `any_evidence`. Selectors can include notes, for example
 `["#/participants", "#/funding", "#/notes/*"]`. Evidence existence meets this rule;
-the separate quote/value checks determine its support.
+quote and value verification determine its support.
 
 Stable semantic issue codes are:
 
@@ -154,7 +161,7 @@ with reason `invalid_claim`.
 Each issue has `code`, `path`, and a human-readable `message`. Paths identify the
 offending part (or the whole record for a record rule). Codes and paths are the
 compatibility interface; message wording is informative. Semantic findings do not
-stop checking other claims.
+stop verification of other claims.
 
 ## 2. Quote fidelity
 
@@ -177,7 +184,7 @@ A nonexact quote has no exact occurrences and one diagnosis, chosen in this orde
 5. `other`: report the longest prefix and suffix of the quote found in the document,
    measured on code-point boundaries. Either may be empty.
 
-Diagnosis never changes `exact=false`. Quote checking requires exact matching.
+Only a verbatim match verifies a quote. A diagnosis leaves `exact=false`.
 
 ## 3. Value support
 
@@ -230,9 +237,12 @@ still `quote_not_in_text`. Other reasons are `absent_claim`, `missing_evidence`,
 `unresolved_evidence`, `missing_value`, and `invalid_claim`. Do not count
 unquantified claims as zero.
 
-Contract validity and evidence support are separate results. A count with an exact,
-supporting quote but a missing qualification can be `supported` while `format.valid`
-is false. Callers can require both. A failed extraction schema produces no claim statuses.
+Read `format.valid` for overall contract validity and each claim's `status` for
+its evidence result. A count with an exact, supporting quote and a missing
+qualification can be `supported` while `format.valid` is false. A count of five
+can pass extraction schema validation while a quote reading `three volunteers`
+gives it `value_not_in_quote` and makes `format.valid` false. A failed extraction
+schema produces no claim statuses.
 
 The report contains software version, document id, contract id/hash, language-table
 id/hash, format findings, claim results, and summary counts. Summary counts must sum

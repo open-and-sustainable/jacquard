@@ -17,7 +17,8 @@ The command's source is in `cmd/jacquard/`. Build it from a checkout with:
 go build -o bin/jacquard ./cmd/jacquard
 ```
 
-Check a document extraction or audit a population:
+Use `check` to verify evidence for an extraction and `audit-sizes` to audit
+retention by item size.
 
 ```sh
 bin/jacquard check < test/fixtures/check_input.json
@@ -59,5 +60,5 @@ issues and exit 1. Unknown schema types, invocation errors, and I/O errors
 exit 2. Successful validation and schema display exit 0. Diagnostic usage output
 goes to stderr.
 
-The [checker contract](checker-contract.md) defines document-checking and audit
+The [verification contract](checker-contract.md) defines evidence verification and audit
 rules, data formats, and report semantics.

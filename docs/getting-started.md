@@ -17,11 +17,12 @@ go mod download
 go test ./...
 ```
 
-## Check extracted claims
+## Verify extracted claims
+{: #check-extracted-claims }
 
-`CheckJSON` reads a document, extraction, and contract and returns a canonical
-evidence report. Invalid requests return an error; unsupported claims produce
-findings in the report.
+`CheckJSON` reads a document, extraction, and contract. It validates the extraction,
+verifies quoted evidence against the source, and returns a canonical report.
+Invalid requests return an error. Unsupported claims appear as findings in the report.
 
 ```go
 package main
@@ -70,6 +71,7 @@ with the reference population's nearest-rank decile cutoffs.
 
 ## Next steps
 
-Read [schemas and validation](schemas-validation.md) for the distinction between
-request validation and extraction validation, and [C-shared library](cshared-library.md)
-for exported functions and memory ownership.
+See [schemas and validation](schemas-validation.md) for the difference between
+interface validation, extraction schema validation, and evidence verification.
+See the [C shared library guide](cshared-library.md) for exported functions and
+memory ownership.

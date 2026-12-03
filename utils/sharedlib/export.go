@@ -54,7 +54,7 @@ func validate(input *C.char, kind string) (result *C.char) {
 	return C.CString(string(data))
 }
 
-// RunValidationInput validates a document checker request against an interface schema.
+// RunValidationInput validates an evidence verification request against an interface schema.
 //
 // Parameters:
 //   - input: One NUL-terminated UTF-8 JSON request.
@@ -66,7 +66,7 @@ func validate(input *C.char, kind string) (result *C.char) {
 //export RunValidationInput
 func RunValidationInput(input *C.char) *C.char { return validate(input, "input") }
 
-// RunValidationOutput validates a document checker report against an interface schema.
+// RunValidationOutput validates an evidence verification report against an interface schema.
 //
 // Parameters:
 //   - input: One NUL-terminated UTF-8 JSON report.

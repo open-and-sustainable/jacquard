@@ -2,22 +2,22 @@
 
 <img src="docs/assets/jacquard_logo.png" alt="Jacquard logo" width="180">
 
-Deterministic evidence checking for AI-assisted knowledge synthesis.
+Deterministic evidence verification for AI-assisted knowledge synthesis.
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/open-and-sustainable/jacquard.svg)](https://pkg.go.dev/github.com/open-and-sustainable/jacquard)
 [![Documentation](https://img.shields.io/badge/docs-GitHub%20Pages-342777)](https://open-and-sustainable.github.io/jacquard/)
 
 ## About
 
-Jacquard is open science software for deterministic evidence checking in
-AI-assisted knowledge synthesis. It validates extraction schemas and claim rules,
-locates exact quotes, and checks text and numeric support. It produces reproducible
-per-claim evidence reports and retention tables by item size through a Go library,
-command-line tool, C shared library, and Python, R, and Julia packages.
+Jacquard is open science software that verifies extracted claims against their
+source documents. It validates extractions against schemas and claim rules, locates
+quotes verbatim, and reports whether each quote supports the extracted text or
+number under the configured rules. Size audits show how many items of each size
+survive successive filtering stages.
 
-The [checker contract](docs/checker-contract.md) defines output structure, quote
-fidelity, text and numeric support, per-claim evidence reports, and size-based
-filter audits.
+The Go library, CLI, C shared library, and Python, R, and Julia packages use the
+same rules and produce reproducible reports. See the
+[verification contract](docs/checker-contract.md) for the rules and report formats.
 
 ## Installation
 
@@ -34,7 +34,7 @@ go test ./...
 go build -o bin/jacquard ./cmd/jacquard
 ```
 
-Check extracted claims against their source document:
+Verify extracted claims and run a size audit using synthetic examples.
 
 ```sh
 go run ./cmd/jacquard check < test/fixtures/check_input.json
@@ -49,14 +49,14 @@ Import the library:
 import "github.com/open-and-sustainable/jacquard"
 ```
 
-Use `jacquard.Check(input)` for evidence checking and `jacquard.AuditSizes(input)`
+Use `jacquard.Check(input)` for evidence verification and `jacquard.AuditSizes(input)`
 for population audits. `CheckJSON` and `AuditSizesJSON` accept JSON requests and
 return canonical report JSON. See the [Go usage example](docs/getting-started.md)
 for a complete program. Schema helpers and interface validators are also available.
 
 ## Python, R, and Julia
 
-The consumer packages wrap the same native checker and share its release version:
+The consumer packages wrap the same native library and share its release version.
 
 | Language | Package | Guide |
 | --- | --- | --- |
@@ -65,15 +65,15 @@ The consumer packages wrap the same native checker and share its release version
 | Julia | `Jacquard` | [Installation and usage](docs/julia.md) |
 
 GitHub release bundles include the native library. Python wheels and Julia
-archives need no compiler; R source bundles compile a small C interface using
-R's build tools. All packages expose checking, size audits, four structural
-validators, and exact JSON access. Package source and synthetic tests live in
-`python/`, `r-package/`, and `julia/Jacquard/`.
+archives need no compiler. R source bundles compile a small C interface using
+R's build tools. All three packages expose evidence verification, size audits,
+four structural validators, and exact JSON access. Package source and synthetic
+tests live in `python/`, `r-package/`, and `julia/Jacquard/`.
 
 ## Documentation
 
 - [User guide](https://open-and-sustainable.github.io/jacquard/)
-- [Checker contract](docs/checker-contract.md)
+- [Verification contract](docs/checker-contract.md)
 - [Schemas and validation](docs/schemas-validation.md)
 - [C-shared library](docs/cshared-library.md)
 - [Development and testing](docs/development.md)
@@ -98,6 +98,6 @@ Apache License 2.0. See [LICENSE](LICENSE).
 
 ## Citation
 
-> Boero, R. Jacquard - Deterministic evidence checking for AI-assisted knowledge synthesis. Software. [GitHub](https://github.com/open-and-sustainable/jacquard).
+> Boero, R. Jacquard - Deterministic evidence verification for AI-assisted knowledge synthesis. Software. [GitHub](https://github.com/open-and-sustainable/jacquard).
 
 Machine-readable citation metadata is in [CITATION.cff](CITATION.cff).

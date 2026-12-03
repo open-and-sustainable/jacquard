@@ -26,7 +26,7 @@ calls, credentials, or an external document collection.
 - CLI: validation exit codes, schema display, help, invalid invocation, and I/O errors.
 - Go integration: synthetic request/report fixture shapes and typed JSON round trips.
 - C interface: all validators, malformed input, NULL arguments, repeated allocation/free.
-- Document checker: computed support statuses, schema short-circuiting, claim mappings,
+- Evidence verification: computed support statuses, schema short-circuiting, claim mappings,
   shared evidence, record rules, quote spans and diagnoses, count/amount readings,
   stable reports, and content hashes.
 - Size audit: computed deciles and retention cells, ties, empty reference sets,
@@ -39,10 +39,11 @@ verify both the JSON interfaces and computed findings against source text and
 population measurements. The software-version field follows the test build;
 contract and language-table hashes identify the actual rule data.
 
-## Checker contract scenarios
+## Verification contract scenarios
+{: #checker-contract-scenarios }
 
 These scenarios describe the boundary rules in the
-[checker contract](checker-contract.md).
+[verification contract](checker-contract.md).
 
 | Area | Scenarios |
 | --- | --- |

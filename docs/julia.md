@@ -5,7 +5,7 @@ layout: default
 
 # Julia
 
-`Jacquard` provides evidence checking, size audits, and interface validation using
+`Jacquard` provides evidence verification, size audits, and interface validation using
 the native library. The Julia package shares the main Jacquard release version.
 
 ## Installation
@@ -27,7 +27,8 @@ with the native build (Ubuntu 24.04 for Linux). Installation uses the local
 package path and requires no General registry listing for Jacquard. Pkg installs
 the JSON dependency through its normal registry.
 
-## Check and audit
+## Verify claims and audit retention
+{: #check-and-audit }
 
 ```julia
 using Jacquard
@@ -50,7 +51,8 @@ JSON.jl preserves large JSON integers as `BigInt`; pass large integer values as
 
 `validate_input`, `validate_output`, `validate_funnel_input`, and
 `validate_funnel_output` return structural-validation results with `valid` and
-`issues`. Use `check` to evaluate claim rules and evidence.
+`issues`. Use `check` to validate an extraction against its contract and verify
+its evidence against the source text.
 
 Every operation has a `_json` counterpart accepting and returning UTF-8 JSON
 strings. `check_json` and `audit_sizes_json` return the exact native envelope
@@ -71,5 +73,5 @@ Pkg.test("Jacquard")
 ```
 
 Without a bundled library or development override, the build hook retrieves the
-exact matching GitHub release library and verifies its SHA-256 checksum. Checking
-and auditing run locally without network or model services.
+exact matching GitHub release library and verifies its SHA-256 checksum. Evidence
+verification and size audits run locally without network or model services.

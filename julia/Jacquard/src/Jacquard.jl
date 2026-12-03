@@ -1,4 +1,4 @@
-"""Deterministic evidence checking through Jacquard's native JSON interface."""
+"""Deterministic evidence verification through Jacquard's native JSON interface."""
 module Jacquard
 
 using Libdl
@@ -58,7 +58,7 @@ end
 request(input::AbstractString) = String(input)
 request(input::AbstractDict) = JSON.json(input)
 
-"""Return the unchanged native checker envelope as UTF-8 JSON."""
+"""Return the unchanged native evidence verification envelope as UTF-8 JSON."""
 check_json(input::AbstractString) = native_call(:RunCheck, input)
 """Return the unchanged native audit envelope as UTF-8 JSON."""
 audit_sizes_json(input::AbstractString) = native_call(:RunAuditSizes, input)
@@ -72,7 +72,7 @@ function report(input::String)
     return result["report"]
 end
 
-"""Check a request dictionary or JSON string and return the parsed report."""
+"""Verify documentary evidence from a dictionary or JSON string and return the parsed report."""
 check(input) = report(check_json(request(input)))
 """Compute a size audit from a request dictionary or JSON string."""
 audit_sizes(input) = report(audit_sizes_json(request(input)))

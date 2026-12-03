@@ -23,14 +23,21 @@ schema copy with `jacquard.Schema("input")`.
 
 ## Two validation layers
 
-Interface validation checks a request or report's JSON shape. It does not execute
-the caller's embedded extraction schema, resolve claim selectors, check evidence,
-verify summary arithmetic, or compute an audit. These are engine responsibilities
-defined by the [checker contract](checker-contract.md).
+Interface validation checks whether a request or report conforms to its JSON
+interface schema. Extraction schema validation checks the extracted data itself
+against the caller's embedded schema. Use
+`jacquard.ValidateJSON(input.Extraction, input.Contract.Schema)` to run that schema
+validation on its own.
 
-The checker contract distinguishes extraction-schema findings from request errors.
-Use `jacquard.ValidateJSON(input.Extraction, input.Contract.Schema)` to validate an
-extraction against the schema declared by its caller.
+## Evidence verification
+
+`jacquard.Check` applies the extraction schema and claim rules and verifies evidence
+against the supplied source text. An extracted count of five can meet the schema's
+integer constraint while the cited quote says `three volunteers`. The evidence
+report records the unsupported value as a claim status and a contract issue.
+Extraction schema failures also appear in the report. Malformed verification
+requests return operation errors. See the [verification contract](checker-contract.md)
+for how to read the results.
 
 ## Explicit schema validation
 

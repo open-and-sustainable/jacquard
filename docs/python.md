@@ -5,7 +5,7 @@ layout: default
 
 # Python
 
-`jacquard_py` provides evidence checking, size audits, and interface validation
+`jacquard_py` provides evidence verification, size audits, and interface validation
 through the native Jacquard library. The Python package and the Go, R, and Julia
 interfaces share one release version.
 
@@ -24,7 +24,8 @@ are unnecessary. Targets are Linux amd64/arm64 (glibc 2.34+), macOS amd64/arm64,
 and Windows amd64. The wheel's platform tag states its macOS minimum.
 These instructions use GitHub release downloads; they do not require a PyPI listing.
 
-## Check and audit
+## Verify claims and audit retention
+{: #check-and-audit }
 
 ```python
 import json
@@ -53,7 +54,8 @@ floating-point numbers before submitting a request.
 
 `validate_input`, `validate_output`, `validate_funnel_input`, and
 `validate_funnel_output` return dictionaries containing `valid` and `issues`.
-They check interface structure; `check` also evaluates claim rules and evidence.
+They validate interface structure. Use `check` to validate an extraction against
+its contract and verify its evidence against the source text.
 
 All six operations have a `_json` counterpart accepting a JSON string and
 returning the exact native UTF-8 JSON string. `check_json` and `audit_sizes_json`

@@ -1,6 +1,6 @@
 remote_theme: open-and-sustainable/greendoc_theme
 title: "Jacquard"
-description: "Deterministic evidence checking for AI-assisted knowledge synthesis."
+description: "Deterministic evidence verification for AI-assisted knowledge synthesis."
 baseurl: "/jacquard"
 url: "https://open-and-sustainable.github.io"
 github_repo: "https://github.com/open-and-sustainable/jacquard"
@@ -19,7 +19,7 @@ nav_links:
     url: "/getting-started.html"
   - name: "/Users/Help & Resources"
     url: "/help-resources.html"
-  - name: "/Integrators/Checker Contract"
+  - name: "/Integrators/Verification Contract"
     url: "/checker-contract.html"
   - name: "/Integrators/Schemas & Validation"
     url: "/schemas-validation.html"

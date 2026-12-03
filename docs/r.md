@@ -5,7 +5,7 @@ layout: default
 
 # R
 
-The `jacquard` package provides evidence checking, size audits, and interface
+The `jacquard` package provides evidence verification, size audits, and interface
 validation through the native Jacquard library. It shares the main release version.
 
 ## Installation
@@ -27,7 +27,8 @@ Linux amd64/arm64, macOS amd64/arm64, and Windows amd64. Use a bundle compatible
 with your operating-system release. Linux release builds target Ubuntu 24.04.
 The source bundles are GitHub downloads and require no CRAN listing.
 
-## Check and audit
+## Verify claims and audit retention
+{: #check-and-audit }
 
 ```r
 library(jacquard)
@@ -57,8 +58,9 @@ preserve every numeric literal.
 `validate_input`, `validate_output`, `validate_funnel_input`, and
 `validate_funnel_output` return lists with `valid` and `issues`. Each has a
 `_json` counterpart accepting and returning JSON strings. These functions check
-interface structure. `check` evaluates extraction schemas, claim rules, and
-evidence. R's `?check` and `?validate_input` describe the exported functions.
+interface structure. Use `check` to validate an extraction against its contract
+and verify its evidence against the source text. R's `?check` and
+`?validate_input` describe the exported functions.
 
 ## Development
 
