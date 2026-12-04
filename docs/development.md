@@ -83,9 +83,10 @@ The [testing guide](testing.md) lists executable coverage and contract scenarios
 
 `python3 utils/packages.py version` checks that `CITATION.cff`, Python's
 `pyproject.toml`, R's `DESCRIPTION`, and Julia's `Project.toml` contain the same
-release version. Update those four entries together. Release tags use `v` followed
-by that version; package builds reject a different tag. The Go binary's release
-build embeds the same tag in its reports.
+release version. Update those four entries together and publish a GitHub release
+from the tested commit with a tag of `v` followed by that version. The Go module
+uses that tag, and the CLI and shared library include it in their reports.
+Publishing starts the **Build Release Downloads** workflow.
 
 To build packages from a native shared library, install Python build tools into
 a virtual environment and run:
@@ -119,10 +120,11 @@ The first upload creates the PyPI project. After that upload, replace the
 bootstrap token with a token scoped to `jacquard_py` and revoke the bootstrap token.
 
 The R-universe [organization registry](https://github.com/open-and-sustainable/open-and-sustainable.r-universe.dev)
-uses `r-package` as the package subdirectory and tracks the latest published
-release. Enable the Jacquard entry once the first release's native downloads
-and checksums are attached. R-universe builds its source and binary distributions
-from that release.
+uses `r-package` as the package subdirectory. Merge the
+[registry entry](https://github.com/open-and-sustainable/open-and-sustainable.r-universe.dev/pull/1)
+after the first release's native downloads and checksums are attached. R-universe
+tracks the latest published release and builds the source and binary distributions
+from it.
 
 The organization's [JuliaRegistrator installation](https://github.com/apps/juliateam-registrator)
 covers Jacquard. After the release workflow uploads all native assets, it
@@ -130,7 +132,7 @@ compares the Julia source on the default branch with the tagged package and
 posts the registration request to [issue #1](https://github.com/open-and-sustainable/jacquard/issues/1).
 JuliaRegistrator replies there with the General registry PR.
 
-If the default branch has moved to a different Julia package version, post
+If the Julia package source on the default branch differs from the release, post
 `@JuliaRegistrator register subdir=julia/Jacquard` on the tagged release commit
 after the assets are available. General reviews and indexes the package
 independently. The package subdirectory includes its Apache license.

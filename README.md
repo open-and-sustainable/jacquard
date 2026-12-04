@@ -21,25 +21,18 @@ same rules and produce reproducible reports. See the
 
 ## Installation
 
-Native CLI executables, C shared libraries, and C headers are available from
-[GitHub Releases](https://github.com/open-and-sustainable/jacquard/releases).
-These downloads stay attached to their release and are separate from temporary
-Actions artifacts. The CLI and library source are included in this repository.
+| Interface | Install a release | Guide |
+| --- | --- | --- |
+| Go | `go get github.com/open-and-sustainable/jacquard@latest` | [Go library](docs/getting-started.md) |
+| Python | `python -m pip install jacquard_py` from PyPI | [Python](docs/python.md) |
+| R | Install `jacquard` from the organization's R-universe | [R](docs/r.md) |
+| Julia | `Pkg.add("Jacquard")` from Julia General | [Julia](docs/julia.md) |
+| CLI | Download the executable for your platform from GitHub Releases | [Command line](docs/command-line.md) |
+| C | Download the shared library and matching header from GitHub Releases | [C shared library](docs/cshared-library.md) |
 
-To build from source, use Go 1.26 or later. Building the optional shared library
-also requires a C compiler. From this checkout:
-
-```sh
-go test ./...
-go build -o bin/jacquard ./cmd/jacquard
-```
-
-Verify extracted claims and run a size audit using synthetic examples.
-
-```sh
-go run ./cmd/jacquard check < test/fixtures/check_input.json
-go run ./cmd/jacquard audit-sizes < test/fixtures/funnel_input.json
-```
+[GitHub Releases](https://github.com/open-and-sustainable/jacquard/releases)
+keeps the native files and language package bundles attached to each version.
+For source builds, see the [development guide](docs/development.md).
 
 ## Go library
 
@@ -53,22 +46,6 @@ Use `jacquard.Check(input)` for evidence verification and `jacquard.AuditSizes(i
 for population audits. `CheckJSON` and `AuditSizesJSON` accept JSON requests and
 return canonical report JSON. See the [Go usage example](docs/getting-started.md)
 for a complete program. Schema helpers and interface validators are also available.
-
-## Python, R, and Julia
-
-The consumer packages wrap the same native library and share its release version.
-
-| Language | Package | Guide |
-| --- | --- | --- |
-| Python | `jacquard_py` | [PyPI installation and usage](docs/python.md) |
-| R | `jacquard` | [R-universe installation and usage](docs/r.md) |
-| Julia | `Jacquard` | [Julia package installation and usage](docs/julia.md) |
-
-GitHub release bundles include the native library. Python wheels and Julia
-archives need no compiler. R source bundles compile a small C interface using
-R's build tools. All three packages expose evidence verification, size audits,
-four structural validators, and exact JSON access. Package source and synthetic
-tests live in `python/`, `r-package/`, and `julia/Jacquard/`.
 
 ## Documentation
 

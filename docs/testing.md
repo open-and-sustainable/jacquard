@@ -6,9 +6,10 @@ layout: default
 # Testing
 
 The Python, R, and Julia package tests use the same synthetic fixture reports as
-the Go and C interfaces. CI builds and installs distribution bundles, exercises
-all six native operations, and checks negative findings, malformed requests,
-Unicode input, repeated native allocations, and integers larger than 64 bits.
+the Go and C interfaces. CI builds release bundles and runs all six native
+operations through the installed packages. Tests cover negative findings,
+malformed requests, Unicode input, repeated native allocations, and integers
+larger than 64 bits.
 Python also compares exact JSON envelopes with the CLI. See
 [development](development.md#language-packages-and-releases) for package builds
 and the platform test matrix.

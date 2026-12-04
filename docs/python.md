@@ -19,11 +19,7 @@ python -m pip install jacquard_py
 
 You can also download the wheel for your platform from
 [GitHub Releases](https://github.com/open-and-sustainable/jacquard/releases) and
-install the downloaded file.
-
-```sh
-python -m pip install ./jacquard_py-<version>-py3-none-<platform>.whl
-```
+pass the downloaded `.whl` file to `python -m pip install`.
 
 Use Python 3.10 or later. Wheels include the shared library. Targets are Linux
 amd64/arm64 (glibc 2.34+), macOS amd64/arm64, and Windows amd64. The wheel's
