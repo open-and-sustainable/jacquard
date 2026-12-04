@@ -10,7 +10,7 @@ requires-python = ">=3.10"
 license = "Apache-2.0"
 license-files = []
 authors = [{name = "Riccardo Boero", email = "ribo@nilu.no"}]
-readme = {text = "Python bindings for Jacquard's evidence verification and size audits. Platform wheels include the native library. See https://open-and-sustainable.github.io/jacquard/python.html for documentation.", content-type = "text/plain"}
+readme = {text = "[README](https://github.com/open-and-sustainable/jacquard/blob/main/README.md)", content-type = "text/markdown"}
 
 [project.urls]
 Documentation = "https://open-and-sustainable.github.io/jacquard/python.html"

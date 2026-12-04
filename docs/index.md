@@ -36,7 +36,7 @@ Rules are explicit, and findings are inspectable. The project uses the
 
 ## Citation
 
-> Boero, R. Jacquard - Deterministic evidence verification for AI-assisted knowledge synthesis. Software. [GitHub](https://github.com/open-and-sustainable/jacquard).
+> Boero, R. (2026). *Jacquard - Deterministic evidence verification for AI-assisted knowledge synthesis*. Zenodo. [10.5281/zenodo.24832663](https://doi.org/10.5281/zenodo.24832663)
 
 Machine-readable [citation metadata](https://github.com/open-and-sustainable/jacquard/blob/main/CITATION.cff)
 is maintained with the source.
