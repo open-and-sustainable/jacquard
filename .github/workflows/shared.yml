@@ -107,5 +107,6 @@ jobs:
             exit 1
           fi
 
-          gh issue comment 1 --repo "$GITHUB_REPOSITORY" \
-            --body "@JuliaRegistrator register subdir=julia/Jacquard branch=$DEFAULT_BRANCH"
+          comment="@JuliaRegistrator register subdir=julia/Jacquard branch=$DEFAULT_BRANCH"
+          comment+=$'\n\nRelease notes:\n\nThere are no breaking changes. See the changelog.'
+          gh issue comment 1 --repo "$GITHUB_REPOSITORY" --body "$comment"
