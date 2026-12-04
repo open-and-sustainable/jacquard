@@ -112,6 +112,12 @@ attaches these bundles permanently alongside the CLI, library, and header.
 
 ### Registry distribution
 
+The release workflow publishes `jacquard_py` to PyPI after all stable release
+builds succeed. It downloads the tested wheels from the GitHub release, validates
+their metadata, and uses Twine with the repository Actions secret `PYPI_API_TOKEN`.
+The first upload creates the PyPI project. After that upload, replace the
+bootstrap token with a token scoped to `jacquard_py` and revoke the bootstrap token.
+
 The R-universe [organization registry](https://github.com/open-and-sustainable/open-and-sustainable.r-universe.dev)
 uses `r-package` as the package subdirectory and tracks the latest published
 release. Enable the Jacquard entry once the first release's native downloads

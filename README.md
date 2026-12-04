@@ -60,7 +60,7 @@ The consumer packages wrap the same native library and share its release version
 
 | Language | Package | Guide |
 | --- | --- | --- |
-| Python | `jacquard_py` | [Installation and usage](docs/python.md) |
+| Python | `jacquard_py` | [PyPI installation and usage](docs/python.md) |
 | R | `jacquard` | [R-universe installation and usage](docs/r.md) |
 | Julia | `Jacquard` | [Julia package installation and usage](docs/julia.md) |
 

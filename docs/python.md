@@ -11,18 +11,23 @@ interfaces share one release version.
 
 ## Installation
 
-Download the wheel matching your platform from
-[GitHub Releases](https://github.com/open-and-sustainable/jacquard/releases), then
-install the downloaded file:
+Install published versions from PyPI.
+
+```sh
+python -m pip install jacquard_py
+```
+
+You can also download the wheel for your platform from
+[GitHub Releases](https://github.com/open-and-sustainable/jacquard/releases) and
+install the downloaded file.
 
 ```sh
 python -m pip install ./jacquard_py-<version>-py3-none-<platform>.whl
 ```
 
-Use Python 3.10 or later. Wheels include the shared library; Go and a C compiler
-are unnecessary. Targets are Linux amd64/arm64 (glibc 2.34+), macOS amd64/arm64,
-and Windows amd64. The wheel's platform tag states its macOS minimum.
-These instructions use GitHub release downloads; they do not require a PyPI listing.
+Use Python 3.10 or later. Wheels include the shared library. Targets are Linux
+amd64/arm64 (glibc 2.34+), macOS amd64/arm64, and Windows amd64. The wheel's
+platform tag states its macOS minimum.
 
 ## Verify claims and audit retention
 {: #check-and-audit }

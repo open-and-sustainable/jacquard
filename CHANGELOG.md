@@ -23,6 +23,7 @@ Releases use semantic versioning as in `MAJOR.MINOR.PATCH`.
   wheels, and R/Julia bundles attached to GitHub Releases.
 - R-universe and Julia General distribution setup, with CI covering package-manager
   installation and versioned native downloads.
+- Automated PyPI publication of the tested Python wheels from stable GitHub releases.
 
 - Schema and semantic validation for text, category, count, amount, and note claims,
   with caller-defined field mappings, shared evidence, and record rules.
