@@ -155,7 +155,7 @@ them under `[MAJOR.MINOR.PATCH] - YYYY-MM-DD` with the actual release date.
 Keep `CITATION.cff`, the README citation, and the documentation home-page citation
 consistent. The CFF records the title, author, ORCID, affiliation, repository,
 documentation URL, abstract, keywords, and license. Put the release title in
-the CFF `message` alongside the citation request. Add the DOI and identifier
+the CFF `message`. Add the DOI and identifier
 entry when available. The Go API reference
 is generated from source comments and executable examples when the module is
 published and indexed by pkg.go.dev.

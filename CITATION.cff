@@ -1,9 +1,6 @@
 cff-version: 1.2.0
 title: "Jacquard - Deterministic evidence verification for AI-assisted knowledge synthesis."
-message: |-
-  v0.1.0 - Initial release
-
-  If you use Jacquard, please cite it using the metadata in this file.
+message: "v0.1.0 - Initial release"
 type: software
 authors:
   - given-names: Riccardo
