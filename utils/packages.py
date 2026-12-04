@@ -74,7 +74,8 @@ def build(library, output, release_tag):
         copy_source(ROOT / source, destination)
         (destination / native).mkdir(parents=True, exist_ok=True)
         shutil.copy2(library, destination / native / filename)
-        shutil.copy2(ROOT / "LICENSE", destination / "LICENSE")
+        if name == "python":
+            shutil.copy2(ROOT / "LICENSE", destination / "LICENSE")
         fixtures = destination / ("test/fixtures" if name == "julia" else "tests/fixtures")
         shutil.copytree(ROOT / "test/fixtures", fixtures, dirs_exist_ok=True)
 

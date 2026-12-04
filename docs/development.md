@@ -102,13 +102,28 @@ SHA-256 file under `dist/packages/release/`. Each package includes the same nati
 library and Apache license. Linux wheels are checked and repaired for glibc 2.34+.
 R source bundles include the native library and compile only the R bridge.
 
-CI installs the produced Python and R distributions and tests the staged Julia
-package with its bundled library. Python and Julia run on all five native targets;
-R runs on Linux amd64, macOS amd64/arm64, and Windows amd64. Dependencies are
-downloaded during setup. Package tests use the shared synthetic fixtures and make
-no network calls. The release workflow attaches these bundles permanently to the
-GitHub Release alongside the CLI, library, and header. It does not publish to
-PyPI, CRAN, or the Julia General registry.
+CI installs the produced Python wheel, builds and installs the R source package
+with `R CMD build` and `R CMD INSTALL`, and installs the Julia subdirectory with
+`Pkg.add`. The R and Julia installers exercise the versioned library and checksum
+download using local release files. Python and Julia run on all five native
+targets. R runs on Linux amd64, macOS amd64/arm64, and Windows amd64. Package tests
+use synthetic fixtures and run locally after installation. The release workflow
+attaches these bundles permanently alongside the CLI, library, and header.
+
+### Registry distribution
+
+The R-universe [organization registry](https://github.com/open-and-sustainable/open-and-sustainable.r-universe.dev)
+uses `r-package` as the package subdirectory and tracks the latest published
+release. Enable the Jacquard entry once the first release's native downloads
+and checksums are attached. R-universe builds its source and binary distributions
+from that release.
+
+Install the [JuliaRegistrator GitHub app](https://github.com/apps/juliaregistrator)
+on Jacquard and set the repository Actions variable `JULIA_REGISTRATOR_ENABLED`
+to `true` to enable Julia General registration on releases. Once every native
+asset is uploaded, the workflow requests registration of `julia/Jacquard` on the
+release commit. General reviews and indexes the package independently. The
+subdirectory includes its Apache license so the registered source is self-contained.
 
 ## Documentation
 

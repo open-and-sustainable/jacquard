@@ -10,22 +10,26 @@ the native library. The Julia package shares the main Jacquard release version.
 
 ## Installation
 
-Download and extract `Jacquard_<version>_julia_<platform>.tar.gz` from
-[GitHub Releases](https://github.com/open-and-sustainable/jacquard/releases).
-Keep the extracted directory, then install it from Julia:
+For a release registered in [General](https://github.com/JuliaRegistries/General),
+install Jacquard with Julia's package manager.
 
 ```julia
 using Pkg
-Pkg.develop(path="/absolute/path/to/Jacquard")
-Pkg.build("Jacquard")
+Pkg.add("Jacquard")
 ```
 
-Use Julia 1.10 or later. The archive includes the matching shared library, so
-Go and a C compiler are unnecessary. Native targets are Linux amd64/arm64,
-macOS amd64/arm64, and Windows amd64. Use an operating-system release compatible
-with the native build (Ubuntu 24.04 for Linux). Installation uses the local
-package path and requires no General registry listing for Jacquard. Pkg installs
-the JSON dependency through its normal registry.
+Use Julia 1.10 or later on Linux amd64/arm64, macOS amd64/arm64, or Windows amd64.
+During installation, Pkg fetches the matching Jacquard shared library and the
+package verifies its SHA-256 checksum. Linux native builds target Ubuntu 24.04.
+
+You can also install a tagged [GitHub release](https://github.com/open-and-sustainable/jacquard/releases)
+directly with Pkg before it is indexed in General. Set `rev` to the published
+release tag.
+
+```julia
+Pkg.add(url="https://github.com/open-and-sustainable/jacquard.git",
+        subdir="julia/Jacquard", rev="v<release-version>")
+```
 
 ## Verify claims and audit retention
 {: #check-and-audit }

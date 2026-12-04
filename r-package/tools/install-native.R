@@ -11,15 +11,22 @@ override <- Sys.getenv("JACQUARD_LIBRARY_PATH", unset = "")
 if (nzchar(override)) {
     if (!file.copy(override, target, overwrite = TRUE)) stop("Cannot copy JACQUARD_LIBRARY_PATH")
 } else if (!file.exists(target)) {
-    url <- paste0("https://github.com/open-and-sustainable/jacquard/releases/download/v", version, "/", filename)
-    checksum_file <- tempfile()
-    download.file(paste0(url, ".sha256"), checksum_file, mode = "wb", quiet = TRUE)
-    expected <- strsplit(readLines(checksum_file, warn = FALSE)[[1L]], "[[:space:]]+")[[1L]][[1L]]
-    if (!grepl("^[0-9a-f]{64}$", expected)) stop("Invalid native-library checksum")
-    temporary <- tempfile()
-    download.file(url, temporary, mode = "wb", quiet = TRUE)
-    actual <- digest::digest(file = temporary, algo = "sha256", serialize = FALSE)
-    if (!identical(actual, expected)) { unlink(temporary); stop("Native-library checksum mismatch") }
-    if (!file.copy(temporary, target, overwrite = TRUE)) stop("Cannot install native library")
-    unlink(c(temporary, checksum_file))
+    install_native <- function() {
+        base <- Sys.getenv("JACQUARD_RELEASE_BASE_URL", unset =
+            "https://github.com/open-and-sustainable/jacquard/releases/download")
+        url <- paste0(sub("/+$", "", base), "/v", version, "/", filename)
+        staging <- tempfile(tmpdir = dirname(target))
+        dir.create(staging)
+        on.exit(unlink(staging, recursive = TRUE))
+        checksum_file <- file.path(staging, "sha256")
+        download.file(paste0(url, ".sha256"), checksum_file, mode = "wb", quiet = TRUE)
+        expected <- scan(checksum_file, what = character(), nmax = 1L, quiet = TRUE)
+        if (length(expected) != 1L || !grepl("^[0-9a-f]{64}$", expected)) stop("Invalid native-library checksum")
+        temporary <- file.path(staging, filename)
+        download.file(url, temporary, mode = "wb", quiet = TRUE)
+        actual <- digest::digest(file = temporary, algo = "sha256", serialize = FALSE)
+        if (!identical(actual, expected)) stop("Native-library checksum mismatch")
+        if (!file.rename(temporary, target)) stop("Cannot install native library")
+    }
+    install_native()
 }

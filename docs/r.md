@@ -10,22 +10,26 @@ validation through the native Jacquard library. It shares the main release versi
 
 ## Installation
 
-Download `jacquard_<version>_r_<platform>.tar.gz` for your platform from
-[GitHub Releases](https://github.com/open-and-sustainable/jacquard/releases).
-Install `jsonlite` and `digest`, then the local source bundle:
+For a release indexed by [R-universe](https://open-and-sustainable.r-universe.dev),
+install `jacquard` and its dependencies with R's package manager.
 
 ```r
-install.packages(c("jsonlite", "digest"))
-install.packages("jacquard_<version>_r_<platform>.tar.gz",
-                 repos = NULL, type = "source")
+install.packages("jacquard", repos = c(
+    "https://open-and-sustainable.r-universe.dev",
+    "https://cloud.r-project.org"
+))
 ```
 
-Use R 4.1 or later and a C compiler compatible with R (Rtools on Windows, Xcode
-Command Line Tools on macOS). Installation compiles the small R interface; the
-bundle includes the Go shared library, so Go is unnecessary. Native targets are
-Linux amd64/arm64, macOS amd64/arm64, and Windows amd64. Use a bundle compatible
-with your operating-system release. Linux release builds target Ubuntu 24.04.
-The source bundles are GitHub downloads and require no CRAN listing.
+Use R 4.1 or later on Linux amd64/arm64, macOS amd64/arm64, or Windows amd64.
+R-universe binaries include the native library. When R installs from source,
+it uses an R-compatible C compiler for the small interface and downloads the
+matching released Jacquard library with a checksum. Linux native builds target
+Ubuntu 24.04.
+
+[GitHub Releases](https://github.com/open-and-sustainable/jacquard/releases)
+also provides platform-specific R source bundles with the library included.
+After installing `jsonlite` and `digest`, install the downloaded archive with
+`install.packages(path, repos = NULL, type = "source")`.
 
 ## Verify claims and audit retention
 {: #check-and-audit }

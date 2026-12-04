@@ -21,6 +21,8 @@ Releases use semantic versioning as in `MAJOR.MINOR.PATCH`.
   synthetic installation tests, and language-specific usage guides.
 - Common-version checks, native-download SHA-256 verification, platform Python
   wheels, and R/Julia bundles attached to GitHub Releases.
+- R-universe and Julia General distribution setup, with CI covering package-manager
+  installation and versioned native downloads.
 
 - Schema and semantic validation for text, category, count, amount, and note claims,
   with caller-defined field mappings, shared evidence, and record rules.

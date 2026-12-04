@@ -61,8 +61,8 @@ The consumer packages wrap the same native library and share its release version
 | Language | Package | Guide |
 | --- | --- | --- |
 | Python | `jacquard_py` | [Installation and usage](docs/python.md) |
-| R | `jacquard` | [Installation and usage](docs/r.md) |
-| Julia | `Jacquard` | [Installation and usage](docs/julia.md) |
+| R | `jacquard` | [R-universe installation and usage](docs/r.md) |
+| Julia | `Jacquard` | [Julia package installation and usage](docs/julia.md) |
 
 GitHub release bundles include the native library. Python wheels and Julia
 archives need no compiler. R source bundles compile a small C interface using

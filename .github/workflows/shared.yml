@@ -82,3 +82,19 @@ jobs:
         with:
           fail_on_unmatched_files: true
           files: LICENSE
+
+  register-julia:
+    name: Request Julia General registration
+    needs: build
+    if: vars.JULIA_REGISTRATOR_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Register the release commit with JuliaRegistrator
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/comments" \
+            --raw-field 'body=@JuliaRegistrator register subdir=julia/Jacquard' \
+            --jq '.html_url'
