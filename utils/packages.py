@@ -20,15 +20,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def version():
-    cff = re.search(r'^version: "([^"]+)"$', (ROOT / "CITATION.cff").read_text(), re.M)[1]
     python = tomllib.loads((ROOT / "python/pyproject.toml").read_text())["project"]["version"]
     julia = tomllib.loads((ROOT / "julia/Jacquard/Project.toml").read_text())["version"]
     r = re.search(r"^Version: (.+)$", (ROOT / "r-package/DESCRIPTION").read_text(), re.M)[1]
-    if len({cff, python, julia, r}) != 1:
-        raise SystemExit(f"Release versions differ: CFF={cff}, Python={python}, R={r}, Julia={julia}")
-    if not re.fullmatch(r"\d+\.\d+\.\d+", cff):
+    if len({python, julia, r}) != 1:
+        raise SystemExit(f"Release versions differ: Python={python}, R={r}, Julia={julia}")
+    if not re.fullmatch(r"\d+\.\d+\.\d+", python):
         raise SystemExit("Use one MAJOR.MINOR.PATCH version for all packages")
-    return cff
+    return python
 
 
 def target():

@@ -81,9 +81,9 @@ The [testing guide](testing.md) lists executable coverage and contract scenarios
 
 ## Language packages and releases
 
-`python3 utils/packages.py version` checks that `CITATION.cff`, Python's
-`pyproject.toml`, R's `DESCRIPTION`, and Julia's `Project.toml` contain the same
-release version. Update those four entries together and publish a GitHub release
+`python3 utils/packages.py version` checks that Python's `pyproject.toml`, R's
+`DESCRIPTION`, and Julia's `Project.toml` contain the same release version.
+Update those three entries together and publish a GitHub release
 from the tested commit with a tag of `v` followed by that version. The Go module
 uses that tag, and the CLI and shared library include it in their reports.
 Publishing starts the **Build Release Downloads** workflow.
@@ -150,12 +150,12 @@ and publishes the generated artifact to GitHub Pages.
 
 Use these categories in `CHANGELOG.md`: Added, Changed, Deprecated, Removed, Fixed,
 and Security. Keep pending changes under `[Unreleased]`. At release time, move
-them to `[MAJOR.MINOR.PATCH] - YYYY-MM-DD`,
-record the actual release date, and start a new unreleased entry.
+them under `[MAJOR.MINOR.PATCH] - YYYY-MM-DD` with the actual release date.
 
 Keep `CITATION.cff`, the README citation, and the documentation home-page citation
 consistent. The CFF records the title, author, ORCID, affiliation, repository,
-documentation URL, abstract, keywords, license, and common package version. Add release date,
-DOI, and the DOI identifier entry when those values exist. The Go API reference
+documentation URL, abstract, keywords, and license. Put the release title in
+the CFF `message` alongside the citation request. Add the DOI and identifier
+entry when available. The Go API reference
 is generated from source comments and executable examples when the module is
 published and indexed by pkg.go.dev.

@@ -25,7 +25,7 @@ Before submitting, run the checks in [development](development.md). Describe the
 problem, resulting behavior, and validation in a pull request. Interface/rule changes
 need corresponding tests and a categorized `[Unreleased]` changelog entry.
 Keep the README citation, documentation home-page citation, and `CITATION.cff`
-consistent. Add release dates, versions, and Jacquard archive identifiers when
-they are assigned.
+consistent. Record the release date in the changelog and the release title in
+the CFF message. Add Jacquard archive identifiers when they are assigned.
 
 Participants follow the [code of conduct](CODE_OF_CONDUCT.md).
