@@ -86,15 +86,33 @@ jobs:
   register-julia:
     name: Request Julia General registration
     needs: build
-    if: vars.JULIA_REGISTRATOR_ENABLED == 'true'
+    if: vars.JULIA_REGISTRATION_ISSUE != ''
     runs-on: ubuntu-latest
     permissions:
-      contents: write
-    env:
-      GH_TOKEN: ${{ github.token }}
+      contents: read
+      issues: write
     steps:
-      - name: Register the release commit with JuliaRegistrator
+      - uses: actions/checkout@v7
+      - name: Request registration on the Julia release issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REGISTRATION_ISSUE: ${{ vars.JULIA_REGISTRATION_ISSUE }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          gh api --method POST "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/comments" \
-            --raw-field 'body=@JuliaRegistrator register subdir=julia/Jacquard' \
-            --jq '.html_url'
+          if [[ ! "$REGISTRATION_ISSUE" =~ ^[1-9][0-9]*$ ]]; then
+            echo '::error::JULIA_REGISTRATION_ISSUE must be a GitHub issue number.'
+            exit 1
+          fi
+
+          # Registrator resolves an issue comment against the named branch.
+          # Check that its Julia package matches the release before requesting registration.
+          git fetch --no-tags --depth=1 origin "refs/heads/$DEFAULT_BRANCH"
+          release_tree=$(git rev-parse HEAD:julia/Jacquard)
+          branch_tree=$(git rev-parse FETCH_HEAD:julia/Jacquard)
+          if [[ "$release_tree" != "$branch_tree" ]]; then
+            echo "::error::The Julia package on $DEFAULT_BRANCH differs from the release tag. Register the tagged commit directly."
+            exit 1
+          fi
+
+          gh issue comment "$REGISTRATION_ISSUE" --repo "$GITHUB_REPOSITORY" \
+            --body "@JuliaRegistrator register subdir=julia/Jacquard branch=$DEFAULT_BRANCH"

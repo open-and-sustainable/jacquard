@@ -118,12 +118,18 @@ release. Enable the Jacquard entry once the first release's native downloads
 and checksums are attached. R-universe builds its source and binary distributions
 from that release.
 
-Install the [JuliaRegistrator GitHub app](https://github.com/apps/juliaregistrator)
-on Jacquard and set the repository Actions variable `JULIA_REGISTRATOR_ENABLED`
-to `true` to enable Julia General registration on releases. Once every native
-asset is uploaded, the workflow requests registration of `julia/Jacquard` on the
-release commit. General reviews and indexes the package independently. The
-subdirectory includes its Apache license so the registered source is self-contained.
+The organization's [JuliaRegistrator installation](https://github.com/apps/juliateam-registrator)
+covers Jacquard. Create a reusable GitHub issue titled **Julia package registration**
+and set `JULIA_REGISTRATION_ISSUE` to its number under **Settings → Secrets and
+variables → Actions → Variables**. After the release workflow uploads all native
+assets, it compares the Julia source on the default branch with the tagged
+package and posts the registration request to that issue. JuliaRegistrator
+replies with the General registry PR.
+
+If the default branch has moved to a different Julia package version, post
+`@JuliaRegistrator register subdir=julia/Jacquard` on the tagged release commit
+after the assets are available. General reviews and indexes the package
+independently. The package subdirectory includes its Apache license.
 
 ## Documentation
 
