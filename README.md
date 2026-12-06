@@ -25,8 +25,8 @@ for the rules and report formats.
 | Interface | Install a release | Guide |
 | --- | --- | --- |
 | Go | `go get github.com/open-and-sustainable/jacquard@latest` | [Go library](https://open-and-sustainable.github.io/jacquard/getting-started.html) |
-| Python | `python -m pip install jacquard_py` from PyPI | [Python](https://open-and-sustainable.github.io/jacquard/python.html) |
-| R | Install `jacquard` from the organization's R-universe | [R](https://open-and-sustainable.github.io/jacquard/r.html) |
+| Python | `python -m pip install jacquard_py` from [PyPI](https://pypi.org/project/jacquard-py/) | [Python](https://open-and-sustainable.github.io/jacquard/python.html) |
+| R | Install `jacquard` from [R-universe](https://open-and-sustainable.r-universe.dev/jacquard) | [R](https://open-and-sustainable.github.io/jacquard/r.html) |
 | Julia | `Pkg.add("Jacquard")` from Julia General | [Julia](https://open-and-sustainable.github.io/jacquard/julia.html) |
 | CLI | Download the executable for your platform from GitHub Releases | [Command line](https://open-and-sustainable.github.io/jacquard/command-line.html) |
 | C | Download the shared library and matching header from GitHub Releases | [C shared library](https://open-and-sustainable.github.io/jacquard/cshared-library.html) |

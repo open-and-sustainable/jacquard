@@ -11,7 +11,7 @@ interfaces share one release version.
 
 ## Installation
 
-Install published versions from PyPI.
+Install `jacquard_py` from [PyPI](https://pypi.org/project/jacquard-py/).
 
 ```sh
 python -m pip install jacquard_py

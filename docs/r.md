@@ -10,8 +10,7 @@ validation through the native Jacquard library. It shares the main release versi
 
 ## Installation
 
-For a release indexed by [R-universe](https://open-and-sustainable.r-universe.dev),
-install `jacquard` and its dependencies with R's package manager.
+Install `jacquard` from [R-universe](https://open-and-sustainable.r-universe.dev/jacquard).
 
 ```r
 install.packages("jacquard", repos = c(

@@ -24,7 +24,9 @@ R, and Julia interfaces use the same rules and report formats.
 - [Schemas and validation](schemas-validation.md)
 - [Command line](command-line.md)
 - [C shared library](cshared-library.md)
-- [Python](python.md), [R](r.md), and [Julia](julia.md) packages
+- [Python](python.md) ([PyPI](https://pypi.org/project/jacquard-py/)),
+  [R](r.md) ([R-universe](https://open-and-sustainable.r-universe.dev/jacquard)),
+  and [Julia](julia.md) packages
 - [Development and synthetic tests](development.md)
 - [Go API reference](https://pkg.go.dev/github.com/open-and-sustainable/jacquard)
 - [Changelog](https://github.com/open-and-sustainable/jacquard/blob/main/CHANGELOG.md)
