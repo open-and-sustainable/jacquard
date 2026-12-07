@@ -9,6 +9,7 @@ permissions:
 
 jobs:
   build:
+    if: startsWith(github.event.release.tag_name, 'v')
     name: Native release (${{ matrix.platform }})
     strategy:
       fail-fast: false
@@ -110,31 +111,3 @@ jobs:
         run: |
           python -m twine upload --repository-url https://upload.pypi.org/legacy/ \
             --non-interactive --skip-existing dist/pypi/*.whl
-
-  register-julia:
-    name: Request Julia General registration
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      issues: write
-    steps:
-      - uses: actions/checkout@v7
-      - name: Request registration on the Julia release issue
-        env:
-          GH_TOKEN: ${{ github.token }}
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-        run: |
-          # Registrator resolves an issue comment against the named branch.
-          # Check that its Julia package matches the release before requesting registration.
-          git fetch --no-tags --depth=1 origin "refs/heads/$DEFAULT_BRANCH"
-          release_tree=$(git rev-parse HEAD:julia/Jacquard)
-          branch_tree=$(git rev-parse FETCH_HEAD:julia/Jacquard)
-          if [[ "$release_tree" != "$branch_tree" ]]; then
-            echo "::error::The Julia package on $DEFAULT_BRANCH differs from the release tag. Register the tagged commit directly."
-            exit 1
-          fi
-
-          comment="@JuliaRegistrator register subdir=julia/Jacquard branch=$DEFAULT_BRANCH"
-          comment+=$'\n\nRelease notes:\n\nThere are no breaking changes. See the changelog.'
-          gh issue comment 1 --repo "$GITHUB_REPOSITORY" --body "$comment"

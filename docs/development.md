@@ -126,16 +126,15 @@ after the first release's native downloads and checksums are attached. R-univers
 tracks the latest published release and builds the source and binary distributions
 from it.
 
-The organization's [JuliaRegistrator installation](https://github.com/apps/juliateam-registrator)
-covers Jacquard. After the release workflow uploads all native assets, it
-compares the Julia source on the default branch with the tagged package and
-posts the registration request to [issue #1](https://github.com/open-and-sustainable/jacquard/issues/1).
-JuliaRegistrator replies there with the General registry PR.
+The [Yggdrasil workflow](https://github.com/open-and-sustainable/jacquard/actions/workflows/yggdrasil.yml)
+opens or updates the pull request for Jacquard's native build on a stable release.
+It can also run manually for a published tag. Set the repository Actions variable
+`YGGDRASIL_FORK` to the fork's full `owner/repository` name and the secret
+`YGGDRASIL_TOKEN` to a credential that can push to that fork and open pull
+requests against [Yggdrasil](https://github.com/JuliaPackaging/Yggdrasil).
 
-If the Julia package source on the default branch differs from the release, post
-`@JuliaRegistrator register subdir=julia/Jacquard` on the tagged release commit
-after the assets are available. General reviews and indexes the package
-independently. The package subdirectory includes its Apache license.
+After the matching `jacquard_jll` is in General and the Julia package uses it,
+post `@JuliaRegistrator register subdir=julia/Jacquard` on the commit to register.
 
 ## Documentation
 
